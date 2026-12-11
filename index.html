@@ -674,6 +674,56 @@ figure.deco svg,figure.deco img{width:100%;height:auto;display:block}
 .btn.sm{padding:4px 9px;min-height:0;font-size:.9rem}.btn.danger{color:var(--berry)}
 @media (max-width:640px){.pa-grid2{grid-template-columns:1fr}.pa-mv{margin-left:0}}
 @media print{.pa-ed{display:none!important}}
+/* Check-up */
+.cu-wrap{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
+.cu-panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;display:grid;gap:12px}
+.cu-ck>span{min-width:0;flex:1;white-space:normal}
+.cu-g{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.cu-g>b{display:block;font-family:var(--f-display);font-size:1rem;margin-bottom:4px}
+.cu-note{color:var(--muted);font-size:.8rem;margin:4px 0}
+.cu-ck{display:flex;gap:6px;align-items:flex-start;margin:4px 0;font-weight:400;line-height:1.3}.cu-ck input{margin-top:2px;flex:none;accent-color:var(--leaf)}
+.cu-f{display:grid;gap:2px;margin:6px 0;font-size:.82rem;font-weight:700}.cu-f input,.cu-f select,.cu-sw select{font:inherit;font-weight:400;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:inherit;min-width:0}
+.cu-g details{margin-top:6px}.cu-g summary{cursor:pointer;font-weight:700}
+.cu-top{margin:6px 0 8px}.cu-tt{font-weight:700;font-size:.82rem;color:var(--ink)}.cu-top.other .cu-tt{color:var(--muted)}
+.cu-st{font-weight:700;font-size:.8rem;margin-top:8px}
+.cu-sw{display:flex;gap:4px;align-items:center;margin-top:3px}.cu-sw select{flex:1;font-size:.78rem}.cu-swn{flex:none;width:40px;font-weight:700;font-size:.8rem}
+.cu-main,.cu-panel{min-width:0}.cu-main .toolbar{flex-wrap:wrap}
+.cu-scroll{overflow-x:auto;padding-bottom:6px}
+.cu-doc.sheet{background:transparent;box-shadow:none;border:0;padding:0;max-width:none;display:grid;gap:18px;justify-content:start}
+.cu-page{width:794px;height:1123px;padding:46px;box-sizing:border-box;background:#fff;color:#000;box-shadow:0 2px 12px rgba(0,0,0,.12);overflow:hidden}
+.cu-inner{width:100%}
+.cu-t{width:100%;table-layout:fixed;border-collapse:collapse}
+.cu-td{border:1.5px solid #000;vertical-align:top;padding:8px 12px}
+.cu-r{height:1px}
+.cu-name{font-weight:700;padding:12px;height:22px}
+.cu-head td{background:#e6e6e6;text-align:center;padding:6px 12px}
+.cu-fach{font-weight:700;font-size:16px}.cu-lz{font-size:15px}
+.cu-task .blk{margin:0;border:0;padding:0;background:none;box-shadow:none}
+.cu-task .blk h3{font-size:15px;margin:0 0 6px}.cu-task .blk h3 .no{background:none;color:#000;min-width:0;padding:0 4px 0 0;font-size:15px}
+.cu-sign{padding:10px 12px;font-size:13px;height:26px}
+.cu-foot{margin-top:8px;font-size:11px;color:#444}
+.cu-40{font-weight:400;font-size:12px;border:1px solid #777;border-radius:8px;padding:0 6px;margin-left:6px}
+.cu-doc.nolines .lines textarea{background:none!important}
+.cu-doc .lines textarea{min-height:60px}
+.cu-page .fig{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}.cu-page .fig.wide{grid-template-columns:1fr}.cu-page .match{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.cu-task .fig svg,.cu-task .figimg img{max-height:300px}
+.cu-task .fig.wide svg,.cu-task .fig.wide .figimg img{max-height:280px;width:auto;max-width:100%;margin:0 auto}
+.cu-task .figimg{padding:0}
+.cu-task .gap{line-height:1.9}
+.sheet td.cu-task input.a{width:auto;text-align:center}
+.sheet td.cu-task td input.a{width:100%;text-align:left}
+.sheet td.cu-task .labels input.a{text-align:left}
+.sheet td.cu-task .match input.a{width:3ch}
+.cu-task .bank{margin-top:6px;padding:4px 8px}
+.cu-doc:not(.sol) .solline{display:none}
+.cu-doc.edit .ed{outline:1px dashed var(--pollen)}
+.cu-empty{padding:30px;color:var(--muted)}
+@media (max-width:1100px){.cu-wrap{grid-template-columns:1fr}.cu-panel{position:static;max-height:none;order:-1}}
+@page cu{size:A4;margin:0}
+@media print{
+  .cu-print{display:block!important;zoom:1!important}
+  .cu-print .cu-page{page:cu;box-shadow:none;break-after:page;page-break-after:always;margin:0}
+  .cu-print .cu-page:last-child{break-after:auto;page-break-after:auto}
+}
 </style>
 </head>
 <body>
@@ -4591,12 +4641,376 @@ async function pagesToDocx(sheet,lay){
 /* ===== App: Navigation, Ansichten, QR ===== */
 const PAGES_URL='https://haro2204.github.io/Biologie-Werkstatt/';
 const baseURL=()=>/github\.io$/.test(location.hostname)?location.origin+location.pathname:PAGES_URL;
-const TABS=[['blatt','Arbeitsblatt','sheet'],['sim','Simulation','sim'],['quiz','Quiz','quiz'],['spiel','Spiele','game'],['plan','Stundenbild','edit'],['planarbeit','Planarbeit','check']];
+/* ===== Check-up: Aufgabenvorrat je Lernziel =====
+   Pro Lernziel: b = Grundaufgaben (Verweise "A0" = Blatt A, Aufgabe 1, oder eigene Aufgaben), v = 4.0-Aufgaben */
+const cuQ=(h,sol,lines)=>({t:'write',h,sol,lines:lines||3});
+const cuTF=(h,items)=>({t:'tf',h,items});
+const CUDATA={
+lebensraum:[
+ {b:['A0','A2',cuTF('Richtig oder falsch?',[['Pflanzen sind Produzenten.',true],['Pilze stellen ihre Nahrung mit Sonnenlicht her.',false],['Regenwürmer sind Zersetzer.',true],['Ohne Zersetzer würde sich totes Laub immer höher stapeln.',true]]),cuQ('Erkläre den Unterschied zwischen einem Produzenten und einem Konsumenten. Nenne je ein Beispiel.','Produzenten (z. B. Gras, Bäume) stellen ihre Nahrung mit Hilfe von Sonnenlicht selbst her. Konsumenten (z. B. Hase, Fuchs) müssen andere Lebewesen fressen.',3)],
+  v:[cuQ('Auf einer Insel gibt es keine Zersetzer mehr. Beschreibe, wie die Insel nach einigen Jahren aussieht, und begründe.','Totes Laub, abgestorbene Pflanzen und tote Tiere bleiben liegen. Die Mineralstoffe kommen nicht mehr in den Boden zurück, die Pflanzen wachsen schlechter, und dadurch finden auch die Tiere weniger Nahrung.',4)]},
+ {b:['A1','B0','B1','B2'],
+  v:[cuQ('In einem Nahrungsnetz fressen Fuchs, Eule und Bussard Mäuse. Warum überleben die Räuber, wenn es ein Jahr lang wenige Mäuse gibt? Begründe mit dem Nahrungsnetz.','In einem Nahrungsnetz haben die meisten Tiere mehrere Nahrungsquellen. Der Fuchs frisst auch Kaninchen, Beeren oder Insekten. Fällt eine Beute aus, weichen die Räuber auf andere Nahrung aus.',4)]},
+ {b:[cuTF('Räuber und Beute – richtig oder falsch?',[['Gibt es viele Hasen, finden Füchse viel Nahrung.',true],['Wenn es viele Füchse gibt, werden die Hasen mehr.',false],['Räuber fangen meist kranke und schwache Tiere.',true],['Die Zahl der Räuber folgt der Zahl der Beutetiere etwas später.',true]]),cuQ('Was passiert mit der Zahl der Füchse, wenn es viele Hasen gibt? Begründe.','Die Füchse finden viel Nahrung und können mehr Junge aufziehen. Die Zahl der Füchse steigt.',2),cuQ('Was passiert danach mit der Zahl der Hasen? Begründe.','Viele Füchse fressen viele Hasen. Die Zahl der Hasen sinkt wieder.',2)],
+  v:['A4',cuQ('Ein Jäger sagt: „Wenn wir alle Füchse schießen, gibt es mehr Hasen – das ist gut für den Wald.“ Nimm Stellung.','Zuerst werden die Hasen mehr. Dann fressen sie zu viele junge Pflanzen und Triebe, Nahrung wird knapp, Krankheiten breiten sich aus. Ohne Räuber gerät das Gleichgewicht durcheinander – das ist für den Wald nicht gut.',4)]}],
+bluetenpflanzen:[
+ {b:['A0','A1',cuQ('Nenne die vier Grundorgane einer Blütenpflanze.','Wurzel, Sprossachse (Stängel), Laubblatt, Blüte',2),cuTF('Richtig oder falsch?',[['Die Wurzel nimmt Wasser und Mineralstoffe auf.',true],['Die Sprossachse transportiert Wasser nach oben.',true],['In der Blüte findet die Fotosynthese statt.',false]])],
+  v:['A3']},
+ {b:['A0',cuQ('Welche Aufgabe haben die Staubblätter, welche der Stempel?','Die Staubblätter bilden den Blütenstaub (Pollen). Im Stempel liegt im Fruchtknoten die Samenanlage, aus der der Samen wird.',3),cuTF('Blütenteile – richtig oder falsch?',[['Die bunten Kronblätter locken Insekten an.',true],['Die Kelchblätter schützen die Knospe.',true],['Aus dem Fruchtknoten wird die Frucht.',true],['Der Blütenstaub entsteht im Stempel.',false]]),'B3'],
+  v:[cuQ('Gräser wie der Weizen haben kleine, grüne, unscheinbare Blüten ohne Duft. Erkläre, warum das für sie kein Nachteil ist.','Gräser werden vom Wind bestäubt. Sie brauchen keine Insekten anzulocken, deshalb sind bunte Kronblätter und Duft überflüssig. Dafür bilden sie sehr viel leichten Blütenstaub.',4)]},
+ {b:['A2','B0','B1','B2'],
+  v:[cuQ('Eine Pflanze hat 4 Kronblätter, die über Kreuz stehen, und eine Schote als Frucht. Zu welcher Familie gehört sie? Nenne ein Beispiel aus dieser Familie.','Kreuzblütler, z. B. Raps, Senf, Kohl, Wiesenschaumkraut.',3)]}],
+bestaeubung:[
+ {b:['A1','B0',cuTF('Richtig oder falsch?',[['Bei der Bestäubung gelangt Pollen auf die Narbe.',true],['Befruchtung und Bestäubung bedeuten dasselbe.',false],['Bei der Befruchtung verschmelzen Spermazelle und Eizelle.',true]]),cuQ('Erkläre den Unterschied zwischen Bestäubung und Befruchtung.','Bei der Bestäubung gelangt Blütenstaub auf die Narbe. Bei der Befruchtung wächst ein Pollenschlauch zur Eizelle, und die Spermazelle verschmilzt mit der Eizelle.',3)],
+  v:[cuQ('Ein Kirschbaum blüht wunderschön, trägt aber im Sommer kaum Kirschen. Nenne zwei mögliche Ursachen.','z. B. Frost während der Blüte, Regenwetter (Bienen fliegen nicht), zu wenige Insekten in der Nähe, keine passende Kirschsorte zur Fremdbestäubung in der Nähe.',3)]},
+ {b:['A0','A2','B1',cuQ('Aus welchem Teil der Blüte entsteht die Frucht, aus welchem der Samen?','Aus dem Fruchtknoten entsteht die Frucht, aus der Samenanlage der Samen (bei der Kirsche: der Kern).',2)],
+  v:[cuQ('Bei der Kirsche ist der Kern der Samen. Erkläre, warum es für den Kirschbaum gut ist, dass Vögel Kirschen fressen.','Die Vögel fressen das Fruchtfleisch und scheiden die harten Kerne woanders wieder aus. So wird der Samen verbreitet und kann an einem neuen Ort keimen.',3)]},
+ {b:['A3','A4',cuTF('Richtig oder falsch?',[['Ohne Bestäuber gäbe es viel weniger Obst und Gemüse.',true],['Nur Honigbienen bestäuben Blüten.',false],['Wildbienen brauchen blühende Wiesen und Nistplätze.',true]])],
+  v:['B2',cuQ('Die Gemeinde mäht alle Wiesen jede Woche ganz kurz. Erkläre, was das für Insekten und für die Obstbäume in der Nähe bedeutet, und mache einen Verbesserungsvorschlag.','Ohne Blüten finden Bienen und andere Insekten keine Nahrung und werden weniger. Dann werden auch die Obstbäume schlechter bestäubt und tragen weniger Früchte. Vorschlag: Blühstreifen stehen lassen, seltener mähen, Insektenhotel aufstellen.',4)]}],
+wirbeltiere:[
+ {b:['A0','A2','A1','A3'],
+  v:[cuQ('Der Pinguin kann nicht fliegen und schwimmt im Meer. Begründe, warum er trotzdem ein Vogel und kein Fisch ist.','Er hat Federn, legt Eier mit harter Schale, atmet mit Lungen und ist gleichwarm. Fische haben Schuppen und atmen mit Kiemen.',3)]},
+ {b:['A1',cuTF('Richtig oder falsch?',[['Alle Wirbeltiere haben eine Wirbelsäule.',true],['Vogelflügel und Menschenarm haben ähnliche Knochen.',true],['Fische haben ein Außenskelett.',false]]),cuQ('Nenne drei Teile des Skeletts, die fast alle Wirbeltiere gemeinsam haben.','z. B. Schädel, Wirbelsäule, Rippen, Gliedmaßen (Oberarm, Unterarm, Hand).',2)],
+  v:['A4']},
+ {b:['B0','A0','B2'],
+  v:['B3',cuQ('Der Wal lebt im Meer und hat Flossen. Begründe, warum er trotzdem zu den Säugetieren gehört.','Er atmet mit Lungen und muss zum Atmen auftauchen, er bringt lebende Junge zur Welt und säugt sie mit Milch, er ist gleichwarm.',3)]}],
+angepasstheit:[
+ {b:['A4',cuTF('Richtig oder falsch?',[['Der Maulwurf hat Grabschaufeln als Vorderbeine.',true],['Der Specht hat einen Kletterfuß.',true],['Die Ente hat zwischen den Zehen keine Haut.',false]]),cuQ('Nenne ein Tier und erkläre eine Angepasstheit an seinen Lebensraum.','z. B. Eisbär: dickes Fell und Fettschicht gegen Kälte; Maulwurf: Grabschaufeln für das Leben im Boden.',3)],
+  v:[cuQ('Der Schneehase ist im Winter weiß und im Sommer braun. Erkläre, welchen Vorteil das hat.','Er ist das ganze Jahr gut getarnt: im Winter im Schnee, im Sommer auf Erde und Felsen. So wird er von Feinden wie Fuchs oder Steinadler schwerer entdeckt.',3)]},
+ {b:['A0',cuQ('Welche Zähne hat ein Fleischfresser besonders groß? Wozu braucht er sie?','Große Eckzähne (Fangzähne) zum Packen und Festhalten der Beute, Reißzähne zum Zerschneiden des Fleisches.',2),cuTF('Gebisse – richtig oder falsch?',[['Das Rind hat breite Backenzähne zum Zermahlen.',true],['Der Mensch hat ein Allesfressergebiss.',true],['Pflanzenfresser haben große Fangzähne.',false]])],
+  v:['C2']},
+ {b:['A2','A5','B2'],
+  v:['A6','B3']}],
+selektion:[
+ {b:['A0',cuTF('Der Birkenspanner – richtig oder falsch?',[['Helle Falter sind auf hellen Birken gut getarnt.',true],['Durch Ruß wurden die Birkenstämme dunkler.',true],['Die Falter haben sich absichtlich dunkel gefärbt.',false],['Vögel fressen vor allem die Falter, die sie gut sehen.',true]]),cuQ('Warum gab es in Industriegebieten plötzlich mehr dunkle Birkenspanner?','Die Stämme waren durch Ruß dunkel. Dunkle Falter waren dort besser getarnt, wurden seltener von Vögeln gefressen und hatten mehr Nachkommen.',3)],
+  v:[cuQ('Heute ist die Luft wieder sauberer. Sage voraus, wie sich die Birkenspanner verändern, und begründe.','Die Stämme werden wieder heller. Nun sind die hellen Falter besser getarnt und haben mehr Nachkommen – die hellen Falter werden wieder häufiger.',3)]},
+ {b:['A2','B0','B1'],
+  v:['B2']},
+ {b:['B0',cuQ('Vergleiche Wildschwein und Hausschwein. Nenne zwei Unterschiede.','z. B. Das Hausschwein wächst schneller und ist schwerer, hat weniger Borsten, ist meist heller, ist ruhiger und hat keine großen Hauer.',3),cuQ('Nenne ein Gemüse und seine Wildform.','z. B. Wildkohl → Brokkoli, Kohlrabi, Karfiol; Wildkarotte → Karotte.',2)],
+  v:['A3']}],
+skelett:[
+ {b:['A0','A1','B2','B1'],
+  v:[cuQ('Warum hat das Knie ein Scharniergelenk und die Schulter ein Kugelgelenk? Begründe mit den Bewegungen, die wir machen.','Das Knie muss vor allem beugen und strecken und dabei sehr stabil sein (wie ein Türscharnier). Der Arm soll sich in alle Richtungen bewegen können – dafür braucht man ein Kugelgelenk.',4)]},
+ {b:['A2','B0',cuTF('Muskeln – richtig oder falsch?',[['Muskeln können sich nur zusammenziehen.',true],['Der Bizeps streckt den Arm.',false],['Muskeln sind mit Sehnen am Knochen befestigt.',true]])],
+  v:['C2',cuQ('Beim Treppensteigen arbeiten im Oberschenkel zwei Muskeln als Gegenspieler. Erkläre mit Hilfe des Arm-Beispiels, wie das funktioniert.','Ein Muskel zieht sich zusammen und beugt das Knie, der Gegenspieler zieht sich zusammen und streckt es wieder. Wie bei Bizeps und Trizeps arbeiten sie abwechselnd – einer zieht, der andere entspannt sich.',4)]},
+ {b:['B3','A3',cuQ('Nenne drei Regeln für einen gesunden Rücken.','z. B. aufrecht sitzen, Schultasche auf beiden Schultern tragen, schwere Dinge aus den Knien heben, Bewegungspausen machen, Sport treiben.',3)],
+  v:['A4','B4']}],
+verdauung:[
+ {b:['A2','A0',cuQ('Schreibe die Verdauungsorgane in der richtigen Reihenfolge auf.','Mund – Speiseröhre – Magen – Dünndarm – Dickdarm – (Enddarm/After)',2)],
+  v:[cuQ('Ein Kaugummi wird versehentlich verschluckt. Beschreibe seinen Weg durch den Körper und erkläre, warum er nicht verdaut wird.','Mund – Speiseröhre – Magen – Dünndarm – Dickdarm – After. Kaugummi besteht aus unverdaulichem Material, das die Verdauungssäfte nicht zerlegen können. Er wird mit dem Kot ausgeschieden.',4)]},
+ {b:['A0',cuTF('Richtig oder falsch?',[['Im Magen wird die Nahrung mit Magensaft durchmischt.',true],['Im Dünndarm gelangen die Nährstoffe ins Blut.',true],['Im Dickdarm wird der Nahrung Wasser entzogen.',true],['Die Speiseröhre verdaut die Nahrung.',false]]),'A3',cuQ('Welche Aufgabe haben die Darmzotten?','Sie vergrößern die Oberfläche des Dünndarms. So können mehr Nährstoffe ins Blut aufgenommen werden.',2)],
+  v:['B3']},
+ {b:['A1','B0',cuTF('Ernährung – richtig oder falsch?',[['Wasser ist das beste Getränk.',true],['Süßigkeiten stehen an der Spitze der Ernährungspyramide.',true],['Obst und Gemüse sollte man am wenigsten essen.',false]])],
+  v:['A4',cuQ('Max isst zum Frühstück einen Schokoriegel und trinkt Cola. In der 3. Stunde ist er müde und unkonzentriert. Erkläre und mache einen besseren Vorschlag.','Zucker geht schnell ins Blut, der Blutzucker sinkt aber auch schnell wieder – Max wird müde. Besser: Vollkornbrot, Obst, Milchprodukte und Wasser. Sie geben länger Energie.',4)]}],
+fortpflanzung:[
+ {b:['A2','A1','A4'],
+  v:[cuQ('Ein Kind in deiner Klasse ist kleiner als alle anderen und macht sich deshalb Sorgen. Was kannst du ihm sagen? Begründe biologisch.','Die Pubertät beginnt bei jedem Menschen zu einer anderen Zeit, und jeder wächst unterschiedlich schnell. Das ist ganz normal; viele holen später auf.',3)]},
+ {b:['A3','A1',cuQ('Nenne je zwei Geschlechtsorgane der Frau und des Mannes.','Frau: z. B. Eierstöcke, Gebärmutter, Scheide (Vagina). Mann: z. B. Hoden, Penis, Spermienleiter.',3)],
+  v:[cuQ('Warum ist es sinnvoll, im Unterricht die Fachbegriffe für die Geschlechtsorgane zu verwenden?','Fachbegriffe sind sachlich und nicht beleidigend. Man kann damit beim Arzt oder bei der Ärztin genau sagen, was los ist, und wird von allen verstanden.',3)]},
+ {b:['B1','B2',cuQ('Nenne zwei Beispiele, wie man jemandem zeigt, dass eine Grenze überschritten wurde.','z. B. klar „Stopp!“ oder „Nein, das will ich nicht“ sagen, weggehen, sich Hilfe bei einer Vertrauensperson holen.',2)],
+  v:['B3','A5']}],
+wald:[
+ {b:['A0','A1',cuTF('Richtig oder falsch?',[['In der Moosschicht leben Asseln und Laufkäfer.',true],['Die Strauchschicht ist höher als die Baumschicht.',false],['Das Eichhörnchen lebt in der Baumschicht.',true]])],
+  v:['A4']},
+ {b:['A2','A3',cuQ('Welche Aufgabe haben Zersetzer im Wald? Nenne zwei Beispiele für Zersetzer.','Sie bauen totes Laub und tote Tiere ab und machen daraus Humus mit Mineralstoffen. Beispiele: Regenwurm, Assel, Pilze, Bakterien.',3)],
+  v:[cuQ('Im Herbst fallen in einem Buchenwald pro Quadratmeter etwa 0,5 kg Blätter. Warum liegt der Waldboden nach einigen Jahren trotzdem nicht meterhoch voller Laub?','Zersetzer wie Regenwürmer, Asseln, Springschwänze, Pilze und Bakterien bauen das Laub ab. Es wird zu Humus, und die Mineralstoffe werden von den Bäumen wieder aufgenommen.',4)]},
+ {b:['B1','B2','B3'],
+  v:['B4']}],
+fotosynthese:[
+ {b:['A0','A1','A3'],
+  v:[cuQ('Eine Pflanze steht eine Woche im dunklen Keller. Erkläre, was mit ihr passiert.','Ohne Licht kann sie keine Fotosynthese machen und keinen Zucker herstellen. Sie verbraucht ihre Vorräte, wird gelb und schwach und kann absterben.',3)]},
+ {b:['A2','B0','B2','B1'],
+  v:['B4']},
+ {b:['B5',cuTF('Richtig oder falsch?',[['Pflanzen geben bei der Fotosynthese Sauerstoff ab.',true],['Alle Nahrungsketten beginnen mit Pflanzen oder Algen.',true],['Auch Fleisch stammt letztlich aus der Fotosynthese.',true],['Pflanzen holen ihre Nahrung aus der Erde.',false]]),cuQ('Nenne zwei Dinge aus deinem Alltag, die es ohne Pflanzen nicht gäbe.','z. B. Sauerstoff zum Atmen, Brot, Obst, Gemüse, Holz, Papier, Baumwolle.',2)],
+  v:['B6',cuQ('Der Weizen wächst auf dem Feld, das Schwein frisst Getreide, du isst ein Schnitzel. Erkläre, woher die Energie in deinem Schnitzel ursprünglich kommt.','Die Energie kommt von der Sonne. Der Weizen hat sie bei der Fotosynthese in Zucker und Stärke gespeichert. Das Schwein hat den Weizen gefressen, und du isst das Schwein.',4)]}],
+zellen:[
+ {b:['A0','A1','A2','A3'],
+  v:[cuQ('Unter dem Mikroskop siehst du rechteckige Zellen mit Zellwand, aber ohne Chloroplasten. Woher könnte die Probe stammen? Begründe.','Von einer Pflanze, und zwar aus einem Teil ohne Licht, z. B. Zwiebel, Wurzel oder Kartoffel. Die Zellwand zeigt die Pflanzenzelle, die fehlenden Chloroplasten zeigen, dass dort keine Fotosynthese stattfindet.',4)]},
+ {b:['B0','B2',cuTF('Mikroskopieren – richtig oder falsch?',[['Man beginnt mit der kleinsten Vergrößerung.',true],['Das Deckglas legt man schräg auf.',true],['Mit dem Grobtrieb stellt man bei starker Vergrößerung genau scharf.',false]])],
+  v:['C2']},
+ {b:['B1',cuQ('Okular 10-fach, Objektiv 40-fach. Berechne die Gesamtvergrößerung.','10 · 40 = 400-fach',2),cuQ('Okular 15-fach, Objektiv 10-fach. Berechne die Gesamtvergrößerung.','15 · 10 = 150-fach',2)],
+  v:[cuQ('Eine Zelle ist bei 400-facher Vergrößerung 20 mm groß zu sehen. Wie groß ist sie in Wirklichkeit? Rechne.','20 mm : 400 = 0,05 mm (50 Mikrometer).',3)]}],
+vermehrung:[
+ {b:['A0','A2','A3'],
+  v:[cuQ('Ein Gärtner hat eine besonders schöne Rosensorte. Soll er sie mit Samen oder mit Stecklingen vermehren? Begründe.','Mit Stecklingen. Dann sind alle neuen Pflanzen erbgleich (Klone) und haben genau die gleichen schönen Eigenschaften. Bei Samen würden die Nachkommen unterschiedlich.',4)]},
+ {b:['A1','B4',cuQ('Nenne drei Pflanzen und wie sie sich ungeschlechtlich vermehren.','z. B. Erdbeere: Ausläufer; Kartoffel: Knolle; Tulpe: Zwiebel; Geranie: Steckling.',3)],
+  v:['C2']},
+ {b:['B0','B2','B1'],
+  v:['B3']}],
+pilze:[
+ {b:['A0','A1',cuTF('Richtig oder falsch?',[['Der eigentliche Pilz ist das Myzel im Boden.',true],['Pilze machen Fotosynthese.',false],['Pilze vermehren sich mit Sporen.',true]])],
+  v:[cuQ('Nach einem warmen Regen stehen plötzlich viele Pilze im Wald. Erkläre, warum sie so schnell „aus dem Boden schießen“.','Das Myzel lebt schon lange im Boden. Bei Wärme und Feuchtigkeit bildet es in kurzer Zeit Fruchtkörper, die sich mit Wasser füllen und schnell wachsen.',3)]},
+ {b:['A2','B3','B2'],
+  v:['B4']},
+ {b:['A4','B0','B1'],
+  v:[cuQ('Dein Onkel sagt: „Einen Giftpilz erkennt man daran, dass Schnecken ihn nicht anfressen.“ Hat er recht? Begründe und sag, was man stattdessen tun soll.','Nein. Schnecken fressen auch tödlich giftige Pilze wie den Knollenblätterpilz. Man soll nur Pilze sammeln, die man ganz sicher kennt, und im Zweifel zur Pilzberatung gehen.',4)]}],
+mikroben:[
+ {b:['A0','B2',cuTF('Richtig oder falsch?',[['Alle Bakterien machen krank.',false],['Milchsäurebakterien machen aus Milch Joghurt.',true],['In unserem Darm leben viele nützliche Bakterien.',true]])],
+  v:['C2']},
+ {b:['A1','A3',cuQ('Nenne drei Hygieneregeln, die vor Krankheitserregern schützen.','z. B. Hände mindestens 20 Sekunden mit Seife waschen, in die Armbeuge niesen, Lebensmittel kühl lagern, Fleisch gut durchgaren.',3)],
+  v:['B4']},
+ {b:['B0','B3',cuQ('Warum hält Milch im Kühlschrank länger als auf dem Tisch?','Kälte verlangsamt die Vermehrung der Bakterien.',2)],
+  v:[cuQ('Warum verdirbt Marmelade trotz Obst kaum, während frisches Obst schnell schimmelt? Erkläre zwei Gründe.','Marmelade wird eingekocht – die Hitze tötet Keime ab – und luftdicht verschlossen. Außerdem enthält sie viel Zucker, der den Mikroorganismen das Wasser entzieht.',4)]}],
+wirbellose:[
+ {b:['A0','A1','A3'],
+  v:[cuQ('Du findest ein Tier mit 8 Beinen und zwei Körperabschnitten. Ein Freund sagt: „Das ist ein Käfer.“ Hat er recht? Begründe.','Nein. 8 Beine und 2 Körperabschnitte hat ein Spinnentier. Käfer sind Insekten mit 6 Beinen und 3 Körperabschnitten.',3)]},
+ {b:['A2',cuTF('Richtig oder falsch?',[['Das Außenskelett besteht aus Chitin.',true],['Das Außenskelett wächst mit.',false],['Nach der Häutung ist das Tier eine Zeit lang weich und verletzlich.',true]]),cuQ('Warum müssen sich Insekten häuten?','Ihr Außenskelett ist hart und wächst nicht mit. Um größer zu werden, müssen sie es abstreifen.',2)],
+  v:[cuQ('Gleich nach der Häutung verstecken sich viele Krebse und Insekten. Erkläre, warum.','Der neue Panzer ist noch weich. Das Tier ist dann leicht verletzlich und eine leichte Beute für Feinde, bis der Panzer ausgehärtet ist.',3)]},
+ {b:['B1','B2',cuQ('Was ist der Unterschied zwischen vollständiger und unvollständiger Verwandlung?','Bei der vollständigen Verwandlung gibt es ein Puppenstadium (Ei – Larve – Puppe – Insekt). Bei der unvollständigen fehlt die Puppe, die Larven sehen den Eltern schon ähnlich.',3)],
+  v:[cuQ('Eine Raupe frisst Blätter, ein Schmetterling saugt Nektar. Erkläre, warum es für die Art ein Vorteil ist, dass Larve und erwachsenes Tier verschiedene Nahrung haben.','Larven und Erwachsene machen sich gegenseitig keine Nahrung streitig. So finden mehr Tiere genug Futter.',3)]}],
+sinne:[
+ {b:['A0',cuTF('Richtig oder falsch?',[['Die Nase reagiert auf Duftstoffe.',true],['Das Ohr reagiert auf Licht.',false],['Die Haut nimmt Druck, Wärme und Kälte wahr.',true]]),cuQ('Nenne die fünf Sinne und je ein Sinnesorgan.','Sehen – Auge, Hören – Ohr, Riechen – Nase, Schmecken – Zunge, Tasten/Fühlen – Haut.',3)],
+  v:[cuQ('Wenn du Schnupfen hast, schmeckt das Essen fad. Erkläre, warum.','Ein großer Teil des „Geschmacks“ ist eigentlich Geruch. Bei Schnupfen ist die Nase verstopft, die Duftstoffe erreichen die Riechzellen nicht, und das Essen schmeckt fad.',3)]},
+ {b:['A3','A4',cuQ('Schreibe den Weg vom Reiz zur Wahrnehmung in Stichworten auf.','Reiz – Sinneszellen im Sinnesorgan – Nervensignal – Nerv – Gehirn – Wahrnehmung.',2)],
+  v:[cuQ('Bei einer optischen Täuschung sehen wir etwas, das gar nicht da ist. Erkläre, wie das möglich ist.','Das Bild entsteht erst im Gehirn. Es deutet die Signale der Augen und ergänzt sie mit Erfahrungen. Dabei kann es sich irren.',3)]},
+ {b:['A1','B0','B1','B2'],
+  v:['B3']}],
+bewegung:[
+ {b:['A0',cuTF('Richtig oder falsch?',[['Das Kleinhirn hält das Gleichgewicht.',true],['Nerven leiten Befehle zu den Muskeln.',true],['Das Rückenmark liegt im Bauch.',false]]),cuQ('Beschreibe in drei Schritten, was passiert, wenn du einen Ball fängst.','Die Augen sehen den Ball, das Gehirn plant die Bewegung, die Nerven leiten den Befehl zu den Armmuskeln, die Muskeln bewegen die Hände.',3)],
+  v:['A1']},
+ {b:['B0','A2','B2'],
+  v:['C2']},
+ {b:['B3',cuQ('Wie viele Minuten Bewegung pro Tag werden für Kinder und Jugendliche empfohlen?','Mindestens 60 Minuten.',1),cuQ('Nenne zwei Möglichkeiten, wie du im Alltag ohne Sportverein mehr Bewegung bekommst.','z. B. zu Fuß oder mit dem Rad zur Schule, Stiegen statt Lift, in der Pause bewegen, draußen spielen.',2)],
+  v:['B4']}],
+gewaesser:[
+ {b:['A0','A1',cuTF('Richtig oder falsch?',[['Im Schilfgürtel brüten viele Vögel.',true],['Seerosen wachsen in der Tauchblattzone.',false],['Die Wasserpest wächst ganz unter Wasser.',true]])],
+  v:['A4']},
+ {b:['A2',cuQ('Wer sind die wichtigsten Produzenten im See?','Algen (Plankton) und Wasserpflanzen.',1),cuTF('Richtig oder falsch?',[['Wasserflöhe fressen Algen.',true],['Der Hecht ist ein Raubfisch.',true],['Am Anfang jeder Nahrungskette im See steht ein Fisch.',false]])],
+  v:[cuQ('Jemand setzt viele Raubfische in einen kleinen Teich. Erkläre, was mit den Wasserflöhen und den Algen passiert.','Die Raubfische fressen die kleinen Fische. Dann gibt es mehr Wasserflöhe, die mehr Algen fressen – das Wasser kann klarer werden. Die Nahrungskette verändert sich in mehreren Stufen.',4)]},
+ {b:['B0','B1','B2','B3'],
+  v:['B4',cuQ('In einem Bach findest du viele Steinfliegenlarven, aber 100 m unterhalb eines Rohres nur rote Zuckmückenlarven. Was schließt du daraus? Begründe.','Oberhalb ist das Wasser sehr sauber. Aus dem Rohr kommt vermutlich Abwasser. Beim Abbau des Schmutzes wird Sauerstoff verbraucht – nur noch anspruchslose Tiere wie die rote Zuckmückenlarve überleben dort.',4)]}],
+wasserleben:[
+ {b:['A0','A1','A3'],
+  v:[cuQ('Der Delfin hat eine ähnliche Körperform wie ein Fisch. Erkläre, warum, obwohl er ein Säugetier ist.','Die Stromlinienform ist eine Angepasstheit an schnelles Schwimmen im Wasser. Beide leben im gleichen Lebensraum – deshalb ähneln sie sich, obwohl sie nicht nah verwandt sind.',3)]},
+ {b:['A2',cuQ('Wozu dient die Schwimmblase?','Sie ist mit Gas gefüllt. Damit kann der Fisch im Wasser schweben, ohne Kraft zu brauchen.',2),cuQ('Was passiert, wenn der Fisch mehr Gas in die Schwimmblase füllt?','Er wird leichter (seine Dichte wird kleiner) und steigt nach oben.',2)],
+  v:['C2']},
+ {b:['B1','B2','B3'],
+  v:['B4']}],
+atmung:[
+ {b:['A0','A1','A2'],
+  v:[cuQ('Warum ist es gesünder, durch die Nase einzuatmen als durch den Mund?','Die Nase wärmt, befeuchtet und reinigt die Luft. Härchen und Schleim fangen Staub und Keime ab.',3)]},
+ {b:['A3','A4',cuQ('Welcher Muskel ist für das Einatmen besonders wichtig, und was macht er dabei?','Das Zwerchfell. Es zieht sich zusammen und wird flacher, der Brustraum wird größer und Luft strömt in die Lunge.',3)],
+  v:[cuQ('Bei einem Schluckauf zieht sich das Zwerchfell plötzlich zusammen. Erkläre mit deinem Wissen über die Atmung, warum man dabei kurz Luft „einschnappt“.','Wenn sich das Zwerchfell zusammenzieht, wird der Brustraum größer – wie beim Einatmen. Dadurch strömt plötzlich Luft ein. Der Kehldeckel schließt sich schnell, deshalb das „Hicks“.',4)]},
+ {b:['B0','B1','B2'],
+  v:['B3']}],
+herz:[
+ {b:['A0','A1',cuTF('Richtig oder falsch?',[['Das Herz hat vier Räume.',true],['Die Herzklappen sorgen dafür, dass das Blut nur in eine Richtung fließt.',true],['Das Herz ist ein Knochen.',false]])],
+  v:[cuQ('Die Wand der linken Herzkammer ist viel dicker als die der rechten. Erkläre, warum.','Die linke Kammer pumpt das Blut durch den ganzen Körper (Körperkreislauf). Dafür braucht sie mehr Kraft als die rechte Kammer, die nur zur nahen Lunge pumpt.',3)]},
+ {b:['B0','B2','A2'],
+  v:['B3']},
+ {b:['A3','A4','A5'],
+  v:[cuQ('Bergsteigerinnen, die lange im Hochgebirge trainieren, haben danach mehr rote Blutkörperchen. Erkläre, warum das ein Vorteil ist.','In großer Höhe ist die Luft dünner und enthält weniger Sauerstoff. Mehr rote Blutkörperchen können mehr Sauerstoff transportieren – die Muskeln werden trotzdem gut versorgt.',4)]}],
+ausscheidung:[
+ {b:['A0','A1','A2'],
+  v:[cuQ('Beim Sport atmest du schneller und dein Herz schlägt schneller. Erkläre, wie Atmung und Kreislauf zusammenarbeiten.','Die Muskeln brauchen mehr Sauerstoff und Traubenzucker. Die Lunge nimmt mehr Sauerstoff auf, das Herz pumpt das Blut schneller zu den Muskeln und bringt Kohlenstoffdioxid zurück zur Lunge.',4)]},
+ {b:['A3','A4',cuTF('Richtig oder falsch?',[['Die Nieren filtern das Blut.',true],['Die Harnblase bildet den Harn.',false],['Wer viel schwitzt, sollte mehr trinken.',true]])],
+  v:['B3']},
+ {b:['B0','B1',cuQ('Deine Freundin bietet dir eine Zigarette an. Schreib zwei Sätze auf, wie du freundlich, aber klar Nein sagen kannst.','z. B. „Nein danke, ich rauche nicht.“ – „Ich will fit bleiben, lass uns lieber etwas anderes machen.“ Klar Nein sagen, kurz begründen, eine andere Idee vorschlagen.',3),cuTF('Richtig oder falsch?',[['Nikotin macht abhängig.',true],['Teer verklebt die Flimmerhärchen in den Bronchien.',true],['E-Zigaretten sind für Jugendliche harmlos.',false],['Passivrauchen schadet auch Menschen, die nicht selbst rauchen.',true]])],
+  v:['B2',cuQ('Lisa sagt: „Ich rauche nur am Wochenende, davon wird man nicht süchtig.“ Was sagst du ihr? Begründe biologisch.','Nikotin macht schon nach wenigen Zigaretten abhängig, bei Jugendlichen besonders schnell. Auch wenige Zigaretten schädigen Flimmerhärchen und Lunge.',3)]}],
+gesteine:[
+ {b:['A0','A1','A2','A3'],
+  v:[cuQ('Am Strand findest du einen Stein mit vielen Schichten und einer versteinerten Muschel darin. Zu welcher Gesteinsgruppe gehört er? Begründe.','Zu den Sedimentgesteinen. Schichten entstehen durch Ablagerung, und Fossilien bleiben nur in Sedimenten erhalten, nicht in geschmolzenem Gestein.',3)]},
+ {b:['B0','B1',cuTF('Richtig oder falsch?',[['Der Erdmantel ist heiß und zähflüssig.',true],['Die Erdkruste ist die dickste Schicht.',false],['Der innere Erdkern ist fest.',true]])],
+  v:[cuQ('Die Erdkruste ist im Verhältnis zur Erde so dünn wie die Schale eines Apfels. Erkläre mit diesem Vergleich, warum es Vulkane und Erdbeben gibt.','Die dünne, feste Kruste liegt auf dem heißen, zähflüssigen Mantel und ist in Platten zerbrochen. Die Platten bewegen sich; an den Grenzen steigt Magma auf (Vulkane) oder Spannungen lösen sich ruckartig (Erdbeben).',4)]},
+ {b:['B2','B3',cuQ('Die Alpen werden heute noch jedes Jahr ein kleines Stück höher. Erkläre, warum.','Die Afrikanische Platte schiebt sich weiter gegen die Eurasische Platte. Dabei wird das Gestein zusammengeschoben, gefaltet und nach oben gedrückt.',3),cuTF('Richtig oder falsch?',[['Die Alpen sind entstanden, als zwei Platten zusammengestoßen sind.',true],['In den Alpen findet man versteinerte Meerestiere.',true],['Die Alpen sind älter als die Erde.',false],['Gestein kann bei großem Druck gefaltet werden.',true]])],
+  v:['B4']}],
+boden:[
+ {b:['A0','A1',cuTF('Richtig oder falsch?',[['Der Humus ist dunkel und fruchtbar.',true],['Im Ausgangsgestein leben die meisten Bodentiere.',false],['Es dauert etwa 100 Jahre, bis 1 cm Boden entsteht.',true]])],
+  v:[cuQ('Warum ist die oberste Bodenschicht dunkel und die untere hell?','Oben liegt viel zersetztes Pflanzenmaterial (Humus) – das färbt dunkel. Weiter unten gibt es kaum Humus, dort ist mehr helles, verwittertes Gestein.',3)]},
+ {b:['A2','B0','B2'],
+  v:['C2']},
+ {b:['B1',cuQ('Was bedeutet „Versiegelung“ des Bodens?','Der Boden wird mit Asphalt oder Beton bedeckt (z. B. Straßen, Parkplätze, Gebäude).',2),cuQ('Nenne zwei Folgen, wenn viel Boden versiegelt wird.','Regen kann nicht versickern (Überschwemmungen), Felder und Lebensräume gehen verloren, im Sommer wird es heißer.',2)],
+  v:['B3']}],
+fossilien:[
+ {b:['A0',cuQ('Warum findet man fast nur Fossilien von harten Teilen wie Schalen, Knochen und Zähnen?','Weiche Teile verwesen schnell. Nur harte Teile bleiben lange genug erhalten, um zu versteinern.',2),cuTF('Richtig oder falsch?',[['Fossilien entstehen meist in Sedimentgesteinen.',true],['Ein Fossil entsteht in wenigen Jahren.',false],['Durch Erosion kommen Fossilien wieder an die Oberfläche.',true]])],
+  v:['C3']},
+ {b:['A1','A2','A3'],
+  v:['B2']},
+ {b:['B0','B1',cuTF('Richtig oder falsch?',[['Die Erde ist etwa 4,6 Milliarden Jahre alt.',true],['Dinosaurier und Menschen lebten zur gleichen Zeit.',false],['Die ersten Lebewesen waren Einzeller im Wasser.',true],['Die Dinosaurier starben vor etwa 66 Millionen Jahren aus.',true]]),cuQ('Ordne nach dem Alter, beginne mit dem ältesten: Dinosaurier, erste Einzeller, Mensch, erste Fische.','erste Einzeller – erste Fische – Dinosaurier – Mensch',2)],
+  v:[cuQ('Wenn die Erdgeschichte ein Tag mit 24 Stunden wäre, erscheinen die ersten Menschen erst kurz vor Mitternacht. Was sagt das über die Geschichte des Lebens aus?','Das Leben auf der Erde ist sehr alt, der Mensch dagegen sehr jung. Fast die ganze Zeit gab es nur Einzeller; die meisten Lebewesen gab es lange vor uns.',3)]}],
+kladogramme:[
+ {b:['A0','B1','B2'],
+  v:['B3']},
+ {b:['A1','A2',cuQ('Woran erkennst du in einem Kladogramm, welche zwei Lebewesen am engsten verwandt sind?','Sie haben die jüngste gemeinsame Verzweigung: Ihre Äste trennen sich als letzte voneinander.',2),cuTF('Richtig oder falsch?',[['Jede Verzweigung steht für einen gemeinsamen Vorfahren.',true],['Lebewesen, die nebeneinander stehen, sind immer am engsten verwandt.',false],['Merkmale, die unten im Kladogramm stehen, haben viele Lebewesen gemeinsam.',true]])],
+  v:['B4',cuQ('In einem Kladogramm zweigen Krokodil und Vogel zuletzt voneinander ab. Was bedeutet das?','Krokodile und Vögel haben einen gemeinsamen Vorfahren, der noch nicht lange zurückliegt. Sie sind enger miteinander verwandt als mit den anderen Tieren im Kladogramm.',3)]},
+ {b:['C0',cuQ('Was bedeutet eine Verzweigungsstelle in einem Kladogramm?','Einen gemeinsamen Vorfahren, bei dem ein neues Merkmal entstanden ist.',2),cuQ('Warum schreibt man das Merkmal „Wirbelsäule“ ganz unten in ein Kladogramm von Hai, Frosch, Eidechse und Hund?','Alle vier Tiere haben eine Wirbelsäule. Ein Merkmal, das alle gemeinsam haben, steht vor der ersten Verzweigung, also ganz unten.',3),cuTF('Richtig oder falsch?',[['Ein Kladogramm zeigt Verwandtschaft.',true],['Neue Merkmale schreibt man an den Ast, auf dem sie entstanden sind.',true],['Im Kladogramm steht das größte Tier immer ganz oben.',false]])],
+  v:[cuQ('Zeichne ein Kladogramm für Hai, Frosch und Hund. Schreib die Merkmale „Wirbelsäule“, „vier Gliedmaßen“ und „Haare und Milch“ an die richtigen Stellen.','Ganz unten (alle drei): Wirbelsäule. Danach zweigt der Hai ab. Vor der Verzweigung Frosch/Hund: vier Gliedmaßen. Am Ast zum Hund: Haare und Milch.',6)]}],
+landwirtschaft:[
+ {b:['A0','A1','A2'],
+  v:['A3']},
+ {b:['B0','B1',cuQ('Was ist eine Monokultur? Nenne einen Nachteil.','Auf einem großen Feld wächst nur eine einzige Pflanzenart. Nachteil: Schädlinge breiten sich schnell aus, der Boden wird einseitig ausgelaugt, wenig Lebensraum für Tiere.',3)],
+  v:[cuQ('Ein Bauer spritzt ein Gift gegen Blattläuse. Danach gibt es auch weniger Marienkäfer und Vögel. Erkläre mit Hilfe einer Nahrungskette.','Marienkäfer fressen Blattläuse, Vögel fressen Marienkäfer und Insekten. Ohne Blattläuse fehlt den Marienkäfern die Nahrung, manche werden auch vergiftet – dadurch finden auch die Vögel weniger Futter.',4)]},
+ {b:['B2',cuTF('Richtig oder falsch?',[['Erdbeeren im Winter haben meist einen langen Transportweg.',true],['Regionale Lebensmittel kommen aus der Nähe.',true],['Bio-Lebensmittel dürfen mit beliebig viel Kunstdünger erzeugt werden.',false],['Saisonal heißt: Obst und Gemüse, das gerade bei uns wächst.',true]]),cuQ('Warum ist ein Apfel aus Oberösterreich im Herbst meist umweltfreundlicher als ein Apfel aus Neuseeland?','Er ist regional und saisonal: kurzer Transportweg, weniger Treibstoff und CO₂, keine lange Kühlung.',3),cuQ('Nenne zwei Merkmale, an denen du nachhaltig erzeugte Lebensmittel erkennst.','z. B. Bio-Gütesiegel, regional (aus der Nähe), saisonal, wenig Verpackung, fair gehandelt.',2)],
+  v:['B3']}],
+siedlung:[
+ {b:['A0','A1','A2'],
+  v:['A4']},
+ {b:['A3',cuTF('Abbauzeiten – richtig oder falsch?',[['Eine Bananenschale zerfällt schneller als eine Plastikflasche.',true],['Eine Glasflasche ist nach einem Jahr verrottet.',false],['Plastik zerfällt in winzige Teilchen (Mikroplastik).',true]]),cuQ('Warum ist Plastikmüll in der Natur besonders problematisch?','Er wird nicht von Zersetzern abgebaut, bleibt hunderte Jahre liegen und zerfällt in Mikroplastik. Tiere verwechseln ihn mit Nahrung.',3)],
+  v:[cuQ('Eine Kaugummi liegt Jahre lang auf dem Gehsteig, ein Apfelbutzen ist nach wenigen Wochen weg. Erkläre den Unterschied.','Der Apfelbutzen besteht aus natürlichen Stoffen, die Bakterien, Pilze und Bodentiere abbauen können. Kaugummi besteht aus Kunststoff, den die Zersetzer nicht abbauen können.',3)]},
+ {b:['B0','B1','B2'],
+  v:['B4']}],
+klima:[
+ {b:['A0','B0','B1'],
+  v:[cuQ('Ohne den natürlichen Treibhauseffekt wäre es auf der Erde etwa −18 °C kalt. Warum ist der Treibhauseffekt dann überhaupt ein Problem?','Der natürliche Treibhauseffekt ist lebenswichtig. Durch zusätzliches CO₂ aus Kohle, Erdöl und Gas wird er verstärkt – die Erde erwärmt sich zu stark und zu schnell.',4)]},
+ {b:['A1','A2','A3'],
+  v:[cuQ('Warum hilft es dem Klima, wenn man Wälder schützt und neue Bäume pflanzt?','Bäume nehmen bei der Fotosynthese CO₂ aus der Luft auf und speichern den Kohlenstoff im Holz. Weniger CO₂ in der Luft verstärkt den Treibhauseffekt weniger.',3)]},
+ {b:['B5',cuQ('Nenne zwei Folgen des Klimawandels in Österreich.','z. B. Gletscher schmelzen, mehr Hitzetage, Trockenheit, Starkregen und Muren, Borkenkäfer im Wald, weniger Schnee.',2),cuQ('Nenne drei Dinge, die du selbst für den Klimaschutz tun kannst.','z. B. mit Rad oder Öffis fahren, Strom sparen, weniger Fleisch essen, regional einkaufen, weniger wegwerfen.',3)],
+  v:['B4']}],
+genetik:[
+ {b:['A0','A1','B0'],
+  v:[cuQ('Fast jede Zelle deines Körpers enthält die gesamte Erbinformation. Trotzdem sieht eine Hautzelle anders aus als eine Nervenzelle. Erkläre.','In jeder Zelle sind nur bestimmte Gene „eingeschaltet“. Je nachdem, welche Gene aktiv sind, entsteht eine Hautzelle oder eine Nervenzelle.',4)]},
+ {b:['A2','A3','B1','B2'],
+  v:[cuQ('Zwei braunäugige Eltern haben ein blauäugiges Kind. Wie ist das möglich? Erkläre mit einem Kreuzungsschema (B = braun, b = blau).','Beide Eltern sind mischerbig (Bb). Jeder gibt das rezessive Allel b weiter: Bb × Bb → BB, Bb, Bb, bb. Mit 25 % Wahrscheinlichkeit entsteht bb – blaue Augen.',6)]},
+ {b:['A4',cuQ('Erkläre die Begriffe „dominant“ und „rezessiv“.','Ein dominantes Allel setzt sich durch, wenn es vorhanden ist. Ein rezessives Allel zeigt sich nur, wenn es zweimal vorhanden ist (reinerbig).',3),cuQ('Ein Merkmal ist rezessiv. Wie viele rezessive Allele muss jemand haben, damit man das Merkmal sieht?','Zwei (reinerbig rezessiv, z. B. aa).',1)],
+  v:['C2']}],
+immunsystem:[
+ {b:['A0','A1','A2'],
+  v:[cuQ('Warum hilft ein Antibiotikum bei einer Blasenentzündung (Bakterien), aber nicht bei einer Grippe?','Antibiotika greifen Teile von Bakterien an (z. B. die Zellwand). Viren haben solche Teile nicht und vermehren sich in unseren Zellen. Grippe wird von Viren verursacht.',4)]},
+ {b:['A3','A4','B0'],
+  v:[cuQ('Warum wird man von den Windpocken meistens nur einmal im Leben krank?','Nach der Erkrankung bleiben Gedächtniszellen. Beim nächsten Kontakt erkennt das Immunsystem den Erreger sofort und bildet schnell Antikörper, bevor man krank wird.',3)]},
+ {b:['B1',cuQ('Wie wirkt eine Impfung?','Mit abgeschwächten oder toten Erregern bzw. Teilen davon wird das Immunsystem trainiert. Es bildet Antikörper und Gedächtniszellen, ohne dass man richtig krank wird.',3),cuTF('Richtig oder falsch?',[['Antibiotika soll man so lange nehmen, wie die Ärztin sagt.',true],['Übrig gebliebene Antibiotika kann man beim nächsten Schnupfen nehmen.',false],['Durch falschen Umgang können resistente Bakterien entstehen.',true]])],
+  v:['B2']}],
+nerven:[
+ {b:['A0','A2',cuQ('Welche Aufgabe haben die Dendriten, welche das Axon?','Dendriten nehmen Signale von anderen Zellen auf, das Axon leitet das Signal weiter zur nächsten Zelle oder zum Muskel.',3)],
+  v:[cuQ('Bei manchen Krankheiten wird die Myelinscheide um das Axon zerstört. Erkläre, welche Folgen das haben kann.','Die Myelinscheide isoliert das Axon und beschleunigt die Weiterleitung. Ohne sie werden Signale langsamer oder gar nicht weitergeleitet – z. B. Muskeln reagieren schlechter, Gefühlsstörungen.',4)]},
+ {b:['A3','A1','A4'],
+  v:[cuQ('Warum ist es sinnvoll, dass der Rückzieh-Reflex bei einer heißen Herdplatte nicht über das Großhirn läuft?','Der Weg über das Rückenmark ist kürzer und schneller. Die Hand wird zurückgezogen, bevor man den Schmerz bewusst spürt – die Verbrennung bleibt kleiner.',3)]},
+ {b:['B0','B1','B2'],
+  v:['B3']}],
+verhuetung:[
+ {b:['A2','A3','A4'],
+  v:[cuQ('Ein Zyklus dauert nicht bei allen genau 28 Tage. Erkläre, warum man deshalb nicht sicher sagen kann, an welchem Tag der Eisprung ist.','Die Länge des Zyklus schwankt – durch Stress, Krankheit, Wachstum. Der Eisprung kann sich dadurch verschieben. Deshalb ist „Tage zählen“ keine sichere Verhütung.',4)]},
+ {b:['B0','B1','B2'],
+  v:['B3']},
+ {b:['D0','D1','D2','D3'],
+  v:['D4']}],
+identitaet:[
+ {b:['A0','A1','A2'],
+  v:['A3']},
+ {b:['B0','B1',cuQ('Was bedeutet „Ja heißt Ja“?','Etwas ist nur in Ordnung, wenn alle Beteiligten klar und freiwillig zustimmen. Schweigen oder Zögern ist kein Ja.',2)],
+  v:['B2']},
+ {b:[cuQ('Nenne zwei Stellen, an die sich Jugendliche anonym wenden können, wenn sie etwas belastet.','z. B. Rat auf Draht (Telefon 147), Schulpsychologie, Schulsozialarbeit, Vertrauenslehrkraft, Kinder- und Jugendanwaltschaft.',2),cuTF('Richtig oder falsch?',[['Rat auf Draht erreicht man unter 147.',true],['Hilfe zu holen ist ein Zeichen von Schwäche.',false],['Auch Erwachsene in der Schule können helfen.',true]]),cuQ('Eine Freundin erzählt dir, dass sie im Klassenchat ständig beleidigt wird. Was kannst du tun? Nenne zwei Möglichkeiten.','z. B. zuhören und sie ernst nehmen, Nachrichten als Screenshot sichern, gemeinsam mit einer Lehrperson oder den Eltern sprechen, Rat auf Draht (147) anrufen.',3)],
+  v:['B3']}],
+evolution:[
+ {b:['A0','A2','A1'],
+  v:['A5']},
+ {b:['B0','B1',cuQ('Nenne zwei Merkmale, die den Menschen vom Schimpansen unterscheiden.','z. B. aufrechter Gang, größeres Gehirn, längere Beine, flacheres Gesicht, Daumen, der allen Fingern gegenüberstehen kann.',2)],
+  v:['C2']},
+ {b:['A4','B2',cuQ('Nenne zwei Belege dafür, dass sich Lebewesen im Lauf der Zeit verändert haben.','z. B. Fossilien in verschiedenen Gesteinsschichten, ähnlicher Knochenbau (Arm, Flügel, Flosse), Ähnlichkeit der DNA.',2)],
+  v:['B3']}]
+};
+
+/* ===== Check-up nach der 4.0-Skala ===== */
+const CU_A4W=794,CU_A4H=1123,CU_PAD=46;
+function cuLZ(){const out=[];TOPICS.forEach(t=>{const z=(STUNDEN[t.id]||{}).z||[];const d=CUDATA[t.id]||[];z.forEach((lz,i)=>{if(d[i])out.push({id:t.id+'#'+i,t,lz:lz.charAt(0).toUpperCase()+lz.slice(1),b:d[i].b,v:d[i].v})})});return out}
+function cuBlock(t,ref){if(typeof ref!=='string')return ref;const sh=t.sheets||[t.sheet];const s=sh['ABCD'.indexOf(ref[0])];return s&&s.blocks[+ref.slice(1)]||null}
+const CU_H={};
+function cuMeasure(L){const host=h('div',{class:'cu-doc sheet',style:'position:absolute;left:-9999px;top:0'});const pg=h('div',{class:'cu-page'});host.append(pg);document.body.append(host);
+  const m=(pool,k)=>pool.map((r,i)=>{const key=L.id+k+i;if(CU_H[key]==null){const x=cuBlock(L.t,r);blkSeq=0;pg.innerHTML='<table class="cu-t"><tr><td class="cu-td cu-task">'+(x?blockHTML(x,'1.'):'')+'</td></tr></table>';CU_H[key]=pg.querySelector('td').offsetHeight}return CU_H[key]});
+  const r={b:m(L.b,'b'),v:m(L.v,'v')};host.remove();return r}
+function cuPick(L,budget){const H=cuMeasure(L);const nb=L.b.length;let best=null,bestH=1e9;
+  for(let tries=0;tries<60;tries++){const pick=shuffle(L.b.map((x,i)=>i)).slice(0,3).sort((a,b)=>a-b);const v=Math.floor(Math.random()*L.v.length);
+    const tot=pick.reduce((s,i)=>s+H.b[i],0)+H.v[v];const figs=pick.filter(i=>{const x=cuBlock(L.t,L.b[i]);return x&&x.t==='fig'}).length;
+    if(tot<=budget&&figs<=1)return [...pick,v];if(tot<bestH){bestH=tot;best=[...pick,v]}}
+  if(bestH>budget*1.06&&L.b.length>=2){let b2=null,b2H=1e9;for(let i=0;i<L.b.length;i++)for(let j=i+1;j<L.b.length;j++)for(let v=0;v<L.v.length;v++){const tot=H.b[i]+H.b[j]+H.v[v]+Math.random()*40;if(tot<=budget&&Math.random()<.7)return [i,j,-1,v];if(tot<b2H){b2H=tot;b2=[i,j,-1,v]}}if(b2H<bestH)return b2}
+  return best}
+function cuLabel(x){if(!x)return'–';const k={gap:'Lückentext',tf:'Richtig/falsch',match:'Zuordnen',table:'Tabelle',num:'Reihenfolge',write:'Frage',fig:'Beschriften',chain:'Nahrungskette'}[x.t]||x.t;const h=String(x.h||'').replace(/<[^>]+>/g,'');return k+': '+(h.length>60?h.slice(0,58)+'…':h)}
+
+function checkupPage(main,topic){
+  const ALL=cuLZ();const st=(()=>{try{return JSON.parse(store.get('cu:state')||'{}')}catch(e){return{}}})();
+  const O=Object.assign({num:'n',mark40:false,lines:true,bank:true,sign:true,fill:true,foot:'BU 2026/2027',fach:'Biologie'},st.O||{});
+  let SEL=st.sel&&typeof st.sel==='object'?st.sel:{};
+  let chosen=topic?ALL.filter(L=>L.t.id===topic.id).map(L=>L.id):(st.chosen||[]).filter(id=>ALL.some(L=>L.id===id));
+  if(!chosen.length&&!topic)chosen=ALL.slice(0,2).map(L=>L.id);
+  const save=()=>store.set('cu:state',JSON.stringify({O,sel:SEL,chosen:topic?st.chosen||[]:chosen}));
+  const status=h('span',{class:'hint',role:'status'});
+  const doc=h('div',{class:'sheet cu-doc',id:'cu-doc'});
+  const panel=h('aside',{class:'cu-panel'});
+  if(!topic)document.title='Check-up · Biologie-Werkstatt';
+  if(!topic)put(main,h('header',{class:'t-head'},h('div',{class:'eyebrow'},'Werkzeug'),h('h1',{},'Check-up-Generator'),h('p',{class:'lp'},'Lernziele aus allen Themen wählen: je Lernziel eine A4-Seite mit vier Aufgaben – drei Grundaufgaben und als letzte eine 4.0-Aufgabe zum Nachdenken. Mit Kästchen für die Beurteilung nach der 4.0-Skala und Lösungsblatt.')));
+
+  /* --- Auswahl der Lernziele --- */
+  const lzBox=h('div',{class:'cu-g'});
+  const drawLZ=()=>{lzBox.innerHTML='';lzBox.append(h('b',{},'Lernziele'),h('p',{class:'cu-note'},'Jedes Lernziel bekommt eine eigene Seite (1–4 Lernziele pro Check-up).'));
+    const ks=topic?[topic.k]:[1,2,3,4];
+    ks.forEach(k=>{const det=h('details',{open:topic?true:k===1||chosen.some(id=>ALL.find(L=>L.id===id).t.k===k)},h('summary',{},k+'. Klasse'));
+      TOPICS.filter(t=>t.k===k).forEach(t=>{const Ls=ALL.filter(L=>L.t===t);if(!Ls.length)return;
+        const grp=h('div',{class:'cu-top'+(topic&&t!==topic?' other':'')},h('div',{class:'cu-tt'},t.title));
+        Ls.forEach(L=>grp.append(h('label',{class:'cu-ck'},h('input',{type:'checkbox',checked:chosen.includes(L.id),onchange:e=>{if(e.target.checked)chosen.push(L.id);else chosen=chosen.filter(x=>x!==L.id);save();render()}}),h('span',{},L.lz))));
+        det.append(grp)});lzBox.append(det)})};
+  /* --- Optionen --- */
+  const ck=(k,lab)=>h('label',{class:'cu-ck'},h('input',{type:'checkbox',checked:!!O[k],onchange:e=>{O[k]=e.target.checked;save();render(true)}}),h('span',{},lab));
+  const numSel=h('select',{onchange:e=>{O.num=e.target.value;save();render(true)}},h('option',{value:'n',selected:O.num==='n'},'1. 2. 3. 4.'),h('option',{value:'a',selected:O.num==='a'},'a) b) c) d)'));
+  const foot=h('input',{type:'text',value:O.foot,oninput:e=>{O.foot=e.target.value;save();$$('.cu-foot',doc).forEach(f=>f.textContent=O.foot)}});
+  const fach=h('input',{type:'text',value:O.fach,oninput:e=>{O.fach=e.target.value;save();$$('.cu-fach',doc).forEach(f=>f.textContent='Check-up '+O.fach)}});
+  const optBox=h('div',{class:'cu-g'},h('b',{},'Aufbau'),h('label',{class:'cu-f'},h('span',{},'Nummerierung'),numSel),ck('mark40','4.0-Aufgabe kennzeichnen'),ck('lines','Antwortlinien'),ck('bank','Wörterkasten anzeigen'),ck('sign','Unterschrift am Ende'),ck('fill','Seite ganz ausnutzen (mehr Schreibplatz)'),
+    h('label',{class:'cu-f'},h('span',{},'Überschrift'),fach),h('label',{class:'cu-f'},h('span',{},'Fußzeile'),foot),
+    h('p',{class:'cu-note'},'Die Kästchen rechts oben sind für deine Beurteilung nach der 4.0-Skala. Mit „Bearbeiten“ kannst du jeden Text direkt im Check-up ändern.'));
+  const swapBox=h('div',{class:'cu-g'});
+  panel.append(lzBox,optBox,swapBox);
+
+  /* --- Aufgaben tauschen --- */
+  const nrs=()=>O.num==='a'?['a)','b)','c)','d)']:['1.','2.','3.','4.'];
+  const drawSwap=Ls=>{swapBox.innerHTML='';if(!Ls.length)return;swapBox.append(h('b',{},'Aufgaben tauschen'),h('p',{class:'cu-note'},'Gefällt dir eine Aufgabe nicht, wähle eine andere aus dem Vorrat oder klicke auf ↻.'));
+    Ls.forEach(L=>{const C=SEL[L.id];swapBox.append(h('div',{class:'cu-st'},L.lz.length>64?L.lz.slice(0,62)+'…':L.lz));
+      C.forEach((c,s)=>{const pool=s<3?L.b:L.v;const sel=h('select',{onchange:e=>set(L,s,+e.target.value)},...pool.map((x,i)=>h('option',{value:i,selected:i===c},cuLabel(cuBlock(L.t,x)))),s===2?h('option',{value:-1,selected:c===-1},'– weglassen (nur 3 Aufgaben) –'):null);
+        swapBox.append(h('div',{class:'cu-sw'},h('span',{class:'cu-swn'},s===3?'4.0':nrs()[s]),sel,h('button',{class:'btn sm',title:'andere Aufgabe',onclick:()=>{let v=C[s];for(let k=0;k<pool.length;k++){v=(v+1)%pool.length;if(s===3||!C.slice(0,3).includes(v))break}if(s===2&&C[2]===-1){v=0;while(C.slice(0,2).includes(v)&&v<pool.length-1)v++}set(L,s,v)}},'↻')))})})};
+  const set=(L,s,v)=>{const C=SEL[L.id];if(s<3&&v>=0){const o=C.indexOf(v);if(o>-1&&o<3&&o!==s)C[o]=C[s]}C[s]=v;save();render()};
+
+  /* --- Check-up zeichnen --- */
+  const TD='cu-td';
+  const render=keepSol=>{const sol=doc.classList.contains('sol');
+    const Ls=chosen.map(id=>ALL.find(L=>L.id===id)).filter(Boolean);const li0=L=>Ls[0]===L||Ls[Ls.length-1]===L;
+    Ls.forEach(L=>{const C=SEL[L.id];if(!C||C.length!==4||C.some((c,s)=>!(c<(s<3?L.b:L.v).length)||(c<0&&s!==2)))SEL[L.id]=cuPick(L,CU_A4H-2*CU_PAD-(li0(L)?150:100))});save();
+    doc.innerHTML='';doc.classList.toggle('nolines',!O.lines);doc.classList.toggle('nobank',!O.bank);
+    if(!Ls.length){doc.append(h('p',{class:'cu-empty'},'Wähle links mindestens ein Lernziel aus.'));drawSwap([]);return}
+    if(Ls.length>4)status.textContent='Hinweis: Ein Check-up hat meist 1–4 Lernziele – du hast '+Ls.length+' gewählt.';else status.textContent='';
+    blkSeq=0;
+    Ls.forEach((L,li)=>{const C=SEL[L.id];const T=[...C.slice(0,3).filter(i=>i>=0).map(i=>L.b[i]),L.v[C[3]]].map(r=>cuBlock(L.t,r)).filter(Boolean);
+      const page=h('div',{class:'cu-page'});const inner=h('div',{class:'cu-inner'});page.append(inner);
+      let html=`<table class="cu-t"><colgroup><col><col style="width:92px"></colgroup><tbody>`;
+      if(li===0)html+=`<tr class="cu-r"><td class="${TD} cu-name">Name:</td><td class="${TD}"></td></tr>`;
+      html+=`<tr class="cu-r cu-head"><td class="${TD}"${li?'':' colspan="2"'}><div class="cu-fach ed">Check-up ${esc(O.fach)}</div><div class="cu-lz ed">Lernziel: ${esc(L.lz)}</div></td>${li?`<td class="${TD}"></td>`:''}</tr>`;
+      T.forEach((b,i)=>{const is40=i===T.length-1;let bh=blockHTML(b,nrs()[i]);if(is40&&O.mark40)bh=bh.replace(/(<h3>[\s\S]*?)(<\/h3>)/,'$1 <span class="cu-40">4.0</span>$2');
+        html+=`<tr class="${is40?'cu-r40':'cu-r'}"><td class="${TD} cu-task" colspan="2">${bh}</td></tr>`});
+      if(li===Ls.length-1&&O.sign)html+=`<tr class="cu-r"><td class="${TD} cu-sign" colspan="2">Unterschrift:</td></tr>`;
+      html+=`</tbody></table><div class="cu-foot">${esc(O.foot)}</div>`;inner.innerHTML=html;
+      $$('.del',inner).forEach(x=>x.remove());doc.append(page)});
+    if(sol&&keepSol!==false){doc.classList.remove('sol');toggleSol()}
+    drawSwap(Ls);requestAnimationFrame(fit)};
+  const fit=()=>{const sc=doc.parentNode;if(sc&&!doc.classList.contains('pdfing')){const w=sc.clientWidth;doc.style.zoom=w&&w<CU_A4W+4?String(Math.max(.3,(w-4)/CU_A4W)):''}
+  $$('.cu-page',doc).forEach(p=>{const inner=$('.cu-inner',p),t=$('table',inner);inner.style.transform='';inner.style.width='';t.style.height='';$$('.lines textarea',t).forEach(x=>x.style.height='');
+    const avail=CU_A4H-2*CU_PAD-26;const hgt=t.offsetHeight;let k=1;if(hgt>avail){k=Math.max(.62,avail/hgt);inner.style.transform=`scale(${k})`;inner.style.transformOrigin='top left';inner.style.width=(100/k)+'%'}
+    else if(O.fill){const tas=$$('.lines textarea',t);const extra=avail-hgt;if(tas.length&&extra>20){const per=Math.floor(extra/tas.length/30)*30;tas.forEach(x=>{x.style.height=(x.offsetHeight+per)+'px'})}t.style.height=avail+'px'}})};
+  const toggleSol=()=>{const on=doc.classList.toggle('sol');bSol.classList.toggle('on',on);
+    $$('input.a',doc).forEach(i=>{if(!i.dataset.a)return;if(on){i.dataset.prev=i.value;i.value=i.dataset.a.split('/')[0];i.classList.add('solv')}else{i.value=i.dataset.prev||'';i.classList.remove('solv')}});
+    $$('.tf .row',doc).forEach(r=>{if(on){const x=$(`input[value="${r.dataset.tf}"]`,r);r.dataset.prev=($('input:checked',r)||{}).value||'';if(x)x.checked=true}else{$$('input',r).forEach(x=>x.checked=x.value===r.dataset.prev)}});
+    requestAnimationFrame(fit)};
+  const bSol=h('button',{class:'btn',html:IC.eye+'Lösungen',onclick:toggleSol});
+  const bNew=h('button',{class:'btn',html:IC.reset+'Neu würfeln',onclick:()=>{chosen.forEach(id=>delete SEL[id]);render()}});
+  const bEdit=h('button',{class:'btn',html:IC.edit+'Bearbeiten',onclick:()=>{const on=!doc.classList.contains('edit');doc.classList.toggle('edit',on);bEdit.classList.toggle('pri',on);$$('.ed',doc).forEach(e=>e.contentEditable=on);if(!on)requestAnimationFrame(fit)}});
+  const bPdf=h('button',{class:'btn pri',html:IC.print+'PDF speichern',onclick:async()=>{if(doc.classList.contains('edit'))bEdit.click();bPdf.disabled=true;status.textContent='PDF wird erstellt …';
+    const z=doc.style.zoom;doc.style.zoom='';doc.classList.add('pdfing');try{await loadPdfLibs();const {PDFDocument}=window.PDFLib;const pdf=await PDFDocument.create();
+      for(const p of $$('.cu-page',doc)){const cv=await window.html2canvas(p,{scale:2,backgroundColor:'#ffffff',width:CU_A4W,height:CU_A4H,windowWidth:CU_A4W,logging:false,useCORS:true});
+        const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const img=await pdf.embedJpg(await blob.arrayBuffer());pdf.addPage([595.28,841.89]).drawImage(img,{x:0,y:0,width:595.28,height:841.89})}
+      const name=('Check-up '+O.fach+(topic?' '+topic.title:'')+(doc.classList.contains('sol')?' Lösung':'')).replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'_')+'.pdf';
+      const ok=await saveFile(new Blob([await pdf.save()],{type:'application/pdf'}),name);status.textContent=ok?'PDF gespeichert.':''}
+    catch(e){status.textContent=e&&e.message&&/Download/.test(e.message)?e.message:'PDF konnte nicht erstellt werden – bitte „Drucken“ verwenden und „Als PDF sichern“ wählen.'}doc.classList.remove('pdfing');doc.style.zoom=z;bPdf.disabled=false}});
+  const bPrint=isFramed?null:h('button',{class:'btn',html:IC.print+'Drucken',onclick:async()=>{if(doc.classList.contains('edit'))bEdit.click();
+    $$('input',doc).forEach(x=>{if(x.type==='radio'||x.type==='checkbox'){if(x.checked)x.setAttribute('checked','');else x.removeAttribute('checked')}else x.setAttribute('value',x.value)});$$('textarea',doc).forEach(x=>x.textContent=x.value);
+    let pr=document.getElementById('print-root');if(pr)pr.remove();const cl=doc.cloneNode(true);cl.removeAttribute('id');cl.style.zoom='';cl.classList.add('cu-print');pr=h('div',{id:'print-root'},cl);document.body.append(pr);document.body.classList.add('printing-pages');
+    const done=()=>{document.body.classList.remove('printing-pages');pr.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);await settle(pr);window.print();setTimeout(()=>{if(document.body.classList.contains('printing-pages'))done()},60000)}});
+  const wrap=h('div',{class:'cu-wrap'},h('div',{class:'cu-main'},h('div',{class:'toolbar'},bSol,bNew,bEdit,bPdf,bPrint,status),h('p',{class:'hint',style:'color:var(--muted);margin:4px 0 10px'},'Tipp: Für das Lösungsblatt zuerst „Lösungen“ einschalten, dann „PDF speichern“.'),h('div',{class:'cu-scroll'},doc)),panel);
+  if(topic)main.append(wrap);else put(main,wrap);
+  drawLZ();render();const onR=()=>{if(!doc.isConnected)return window.removeEventListener('resize',onR);requestAnimationFrame(fit)};window.addEventListener('resize',onR);
+}
+
+const TABS=[['blatt','Arbeitsblatt','sheet'],['sim','Simulation','sim'],['quiz','Quiz','quiz'],['spiel','Spiele','game'],['plan','Stundenbild','edit'],['planarbeit','Planarbeit','check'],['checkup','Check-up','check']];
 const LOGO='<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 33 C6 18 16 6 34 5 C34 22 24 33 8 33 Z" style="fill:var(--leaf)"/><path d="M8 33 C14 24 20 17 28 11" style="fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linecap:round"/><circle cx="30" cy="30" r="5" style="fill:var(--pollen)"/></svg>';
 const TOOLS=[
  ['Rätsel',[['kreuz','Kreuzworträtsel','puzzle'],['suche','Wortsuchrätsel','puzzle']]],
  ['Klassenspiele',[['live','Live-Quiz','live'],['ms','Millionenshow','trophy'],['wer','Wer bin ich?','quiz'],['escape','Escape-Room','puzzle']]],
- ['Material',[['bilder','Bilderbibliothek','img'],['links','Linksammlung','sheet']]]];
+ ['Material',[['checkup','Check-up-Generator','check'],['bilder','Bilderbibliothek','img'],['links','Linksammlung','sheet']]]];
 let cleanup=null;
 
 function buildSide(){
@@ -4627,10 +5041,11 @@ function route(){
   if(tool==='join')return joinPage(main,parts[1]);
   if(tool==='bilder')return libraryPage(main);
   if(tool==='links')return linksPage(main);
+  if(tool==='checkup')return checkupPage(main,null);
   if(tool==='wer')return werBinIchPage(main,parts[1]);
   if(tool==='escape')return escapePage(main,parts[1]);
   let tab='blatt',id=raw;
-  const m=raw.match(/^(.*)-(sim|quiz|spiel|plan|planarbeit)$/);if(m){id=m[1];tab=m[2]}
+  const m=raw.match(/^(.*)-(sim|quiz|spiel|plan|planarbeit|checkup)$/);if(m){id=m[1];tab=m[2]}
   const topic=TOPICS.find(t=>t.id===id);
   if(!topic)return home(main);
   document.title=topic.title+' · Biologie-Werkstatt';
@@ -4646,6 +5061,7 @@ function route(){
   else if(tab==='sim')cleanup=SIMS[topic.sim](pane)||null;
   else if(tab==='plan')renderPlan(topic,pane);
   else if(tab==='planarbeit')renderPlanarbeit(topic,pane);
+  else if(tab==='checkup')checkupPage(pane,topic);
   else if(tab==='quiz'){renderQuiz(topic,pane);pane.append(classGameLinks(topic))}
   else{renderGames(topic,pane);pane.append(classGameLinks(topic))}
 }
