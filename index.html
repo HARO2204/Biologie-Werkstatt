@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Biologie-Werkstatt</title>
-<meta name="claude:search" content="Unterrichtssammlung für Biologie und Umweltbildung an der Mittelschule, Klassen 1 bis 4. Zu jedem Thema gibt es Arbeitsblätter, Simulationen, Quiz, Spiele, Stundenbilder, Planarbeiten und Check-ups nach der 4.0-Skala zum Drucken oder als PDF. Dazu Rätsel, Klassenspiele, eine Bilderbibliothek und Linklisten.">
+<meta name="claude:search" content="Unterrichtssammlung für Biologie und Umweltbildung an der Mittelschule, Klassen 1 bis 4. Zu jedem Thema gibt es Arbeitsblätter, Simulationen, Quiz, Spiele, Stundenbilder, Planarbeiten und Check-ups nach der 4.0-Skala zum Drucken oder als PDF. Ein drehbares 3D-Modell des menschlichen Körpers mit anklickbaren Organen, Körper-Setzkasten und Organ-Quiz. Dazu Rätsel, Klassenspiele, eine Bilderbibliothek und Linklisten.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap">
@@ -725,6 +725,55 @@ figure.deco svg,figure.deco img{width:100%;height:auto;display:block}
   .cu-print .cu-page{page:cu;box-shadow:none;break-after:page;page-break-after:always;margin:0}
   .cu-print .cu-page:last-child{break-after:auto;page-break-after:auto}
 }
+/* 3D-Körper */
+.kp-modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.kp-mode{font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px}
+.kp-mode.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.kp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.kp-left{min-width:0}
+.kp-views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.kp-views button{font:inherit;font-size:.85rem;padding:6px 11px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.kp-views button:hover{border-color:var(--leaf)}
+.kp-sp{flex:1}
+.kp-stage{position:relative;height:min(76vh,760px);min-height:380px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fbfaf6 0%,#e6ece4 70%,#d5dfd3 100%);border:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.kp-stage canvas{display:block;cursor:grab}.kp-stage canvas:active{cursor:grabbing}
+.kp-load{position:absolute;inset:0;display:grid;place-items:center;color:#4a5a4e;font-weight:700;padding:20px;text-align:center}
+.kp-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.kp-lab{position:absolute;left:0;top:0;font-size:12px;font-weight:700;background:rgba(255,255,255,.88);color:#1e2a22;border:1px solid rgba(0,0,0,.15);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.kp-lab.back{opacity:.4}.kp-lab.sel{background:#1e5e36;color:#fff}
+.kp-msg{position:absolute;left:50%;top:12px;transform:translate(-50%,-10px);background:#1e2a22;color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+.kp-msg.show{opacity:1;transform:translate(-50%,0)}.kp-msg.ok{background:#2d7a47}.kp-msg.bad{background:#b4336a}
+.kp-hint{color:var(--muted);font-size:.8rem;margin:6px 2px}
+.kp-panel{display:grid;gap:12px;min-width:0}
+.kp-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kp-card h2{font-family:var(--f-display);font-size:1.35rem;margin:0 0 6px}
+.kp-card h3{font-size:.95rem;margin:0 0 8px}
+.kp-card p{margin:6px 0;line-height:1.5}
+.kp-info.empty{color:var(--muted)}
+.kp-badges{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}
+.kp-badge{font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);border:1px solid var(--c)}
+.kp-fact{background:var(--pollen-soft,#fbedc4);color:#3b3220;border-radius:10px;padding:8px 10px;font-size:.92rem;line-height:1.45;margin:8px 0}
+.kp-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.kp-chip{--c:var(--leaf);font:inherit;font-size:.82rem;font-weight:700;padding:5px 11px;min-height:34px;border-radius:999px;border:1.5px solid var(--c);color:var(--c);background:transparent;cursor:pointer}
+.kp-chip.on{background:var(--c);color:#fff}
+.kp-ck{display:flex;gap:8px;align-items:center;margin:6px 0;cursor:pointer}.kp-ck input{width:18px;height:18px;accent-color:var(--leaf);flex:none}
+.kp-rg{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin:4px 0 8px;font-weight:700;font-size:.9rem}.kp-rg input{accent-color:var(--leaf)}
+.kp-f{display:grid;gap:3px;margin:4px 0 8px;font-weight:700;font-size:.85rem}.kp-f select{font:inherit;font-weight:400;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:inherit}
+.kp-list{display:flex;flex-wrap:wrap;gap:5px}
+.kp-list button{font:inherit;font-size:.82rem;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.kp-list button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.kp-prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 4px}.kp-prog div{height:100%;background:var(--leaf);transition:width .3s}
+.kp-stat{font-size:.85rem;color:var(--muted);font-weight:700}
+.kp-tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.kp-piece{font:inherit;display:grid;justify-items:center;gap:2px;padding:6px 4px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#1e2a22;cursor:grab;touch-action:none;font-size:.75rem;font-weight:700;line-height:1.15;text-align:center;min-height:88px}
+.kp-piece img{width:72px;height:72px;pointer-events:none}
+.kp-piece.on{border-color:var(--pollen,#d99a0b);box-shadow:0 0 0 3px var(--pollen-soft,#fbedc4)}
+.kp-drag{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-50%) scale(1.05);box-shadow:0 8px 24px rgba(0,0,0,.25);width:96px}
+.kp-done{grid-column:1/-1;color:var(--muted);margin:4px 0}
+.kp-ask{font-size:1.3rem}.kp-ask b{color:var(--leaf)}
+.kp-big{font-family:var(--f-display);font-size:2.4rem;font-weight:800;margin:4px 0}
+@media (max-width:980px){.kp-wrap{grid-template-columns:1fr}.kp-stage{height:62vh;min-height:340px}}
 </style>
 </head>
 <body>
@@ -5006,12 +5055,354 @@ function checkupPage(main,topic){
   drawLZ();render();const onR=()=>{if(!doc.isConnected)return window.removeEventListener('resize',onR);requestAnimationFrame(fit)};window.addEventListener('resize',onR);
 }
 
+/* ===== 3D-Körper mit Organen und Körper-Setzkasten ===== */
+const KP_SYS={nerven:['Nerven & Sinne','#7b5ea7'],atmung:['Atmung','#3d8fb8'],kreislauf:['Kreislauf','#c0392b'],verdauung:['Verdauung','#d98a2b'],ausscheidung:['Ausscheidung','#b8930f'],hormone:['Hormone','#2d9a7a'],abwehr:['Abwehr','#8b5a83'],skelett:['Skelett','#8e7f5e']};
+const KP_ORG=[
+ {id:'gehirn',n:'Gehirn',sys:['nerven'],lv:1,a:[0,16.5,0.2],
+  f:'Das Gehirn ist die Steuerzentrale des Körpers. Es verarbeitet alles, was du siehst, hörst, riechst, schmeckst und fühlst, und schickt Befehle an die Muskeln. Hier entstehen Gedanken, Gefühle und Erinnerungen.',
+  w:'Das Gehirn eines Erwachsenen wiegt etwa 1,3 bis 1,4 kg. Das Kleinhirn hinten unten sorgt dafür, dass du das Gleichgewicht hältst und dich geschickt bewegen kannst.'},
+ {id:'augen',n:'Augen',sys:['nerven'],lv:3,a:[0.34,15.55,1.0],
+  f:'Die Augen sind Sinnesorgane. Licht fällt durch die Pupille und die Linse auf die Netzhaut. Dort entsteht ein Bild, das über den Sehnerv an das Gehirn geschickt wird.',
+  w:'Das Bild auf der Netzhaut steht auf dem Kopf. Erst das Gehirn „dreht“ es für dich richtig herum.'},
+ {id:'rueckenmark',n:'Rückenmark',sys:['nerven'],lv:3,a:[0,11.8,-0.85],
+  f:'Das Rückenmark ist ein dicker Nervenstrang im Inneren der Wirbelsäule. Es leitet Nachrichten zwischen dem Gehirn und dem Körper weiter. Reflexe – zum Beispiel das schnelle Wegziehen der Hand von einer heißen Herdplatte – werden direkt im Rückenmark geschaltet.',
+  w:'Die Wirbelsäule schützt das empfindliche Rückenmark wie ein Panzer.'},
+ {id:'schilddruese',n:'Schilddrüse',sys:['hormone'],lv:3,a:[0,14.15,0.5],
+  f:'Die Schilddrüse liegt vorne am Hals unter dem Kehlkopf und sieht aus wie ein Schmetterling. Sie bildet Hormone, die den Stoffwechsel steuern – also wie viel Energie der Körper verbraucht. Bei Kindern ist sie auch für das Wachstum wichtig.',
+  w:'Für ihre Hormone braucht die Schilddrüse Jod. Darum wird dem Speisesalz in Österreich Jod zugesetzt (Jodsalz).'},
+ {id:'luftroehre',n:'Luftröhre',sys:['atmung'],lv:2,a:[0,13.6,0.4],
+  f:'Die Luftröhre leitet die eingeatmete Luft vom Kehlkopf zur Lunge. Unten teilt sie sich in zwei Bronchien, eine für jeden Lungenflügel. Knorpelspangen halten sie offen. Im Kehlkopf ganz oben sitzen die Stimmbänder – mit ihnen sprichst und singst du.',
+  w:'Beim Schlucken verschließt der Kehldeckel die Luftröhre, damit kein Essen hineinkommt. Klappt das nicht, musst du husten: Du hast dich „verschluckt“.'},
+ {id:'speiseroehre',n:'Speiseröhre',sys:['verdauung'],lv:2,a:[0.12,12.3,0.05],
+  f:'Die Speiseröhre ist ein etwa 25 cm langer Muskelschlauch. Sie transportiert den Bissen vom Rachen in den Magen. Ihre Muskeln drücken die Nahrung wellenförmig nach unten.',
+  w:'Weil die Muskeln die Nahrung aktiv weiterschieben, kannst du sogar im Handstand schlucken.'},
+ {id:'lunge',n:'Lunge',sys:['atmung'],lv:1,a:[-0.95,12.6,0.5],
+  f:'In der Lunge gelangt Sauerstoff aus der eingeatmeten Luft ins Blut. Gleichzeitig gibt das Blut Kohlenstoffdioxid ab, das du wieder ausatmest. Das passiert in Millionen winziger Lungenbläschen.',
+  w:'Der linke Lungenflügel ist etwas kleiner als der rechte, weil links das Herz Platz braucht. Alle Lungenbläschen zusammen haben eine Oberfläche von etwa 80 bis 100 m² – mehr als ein Klassenzimmer.'},
+ {id:'herz',n:'Herz',sys:['kreislauf'],lv:1,a:[0.3,12.0,0.9],
+  f:'Das Herz ist ein kräftiger Hohlmuskel, etwa so groß wie deine Faust. Es pumpt das Blut ohne Pause durch den Körper: Die rechte Herzhälfte pumpt sauerstoffarmes Blut zur Lunge, die linke pumpt sauerstoffreiches Blut in den ganzen Körper. Herzklappen sorgen dafür, dass das Blut nur in eine Richtung fließt.',
+  w:'Im Modell siehst du auch die Hauptschlagader (rot) und die Hohlvenen (blau). In Ruhe schlägt das Herz eines Erwachsenen etwa 60- bis 80-mal pro Minute – rund 100 000-mal am Tag.'},
+ {id:'zwerchfell',n:'Zwerchfell',sys:['atmung'],lv:2,a:[-1.0,11.25,0.55],
+  f:'Das Zwerchfell ist ein kuppelförmiger Muskel zwischen Brustraum und Bauchraum. Beim Einatmen zieht es sich zusammen und wird flacher: Die Lunge dehnt sich aus und Luft strömt hinein. Beim Ausatmen entspannt es sich wieder.',
+  w:'Schluckauf entsteht, wenn sich das Zwerchfell plötzlich und ungewollt zusammenzieht.'},
+ {id:'leber',n:'Leber',sys:['verdauung'],lv:1,a:[-0.8,10.8,0.8],
+  f:'Die Leber ist das größte innere Organ. Sie ist das „Chemielabor“ des Körpers: Sie baut Giftstoffe wie Alkohol ab, speichert Nährstoffe und bildet die Gallenflüssigkeit, die bei der Fettverdauung hilft.',
+  w:'Die Leber wiegt etwa 1,5 kg. Sie kann sogar nachwachsen, wenn ein Teil von ihr entfernt wurde.'},
+ {id:'gallenblase',n:'Gallenblase',sys:['verdauung'],lv:2,a:[-0.55,10.15,0.85],
+  f:'Die Gallenblase ist ein kleiner Speicher unter der Leber. Sie sammelt die Gallenflüssigkeit aus der Leber und gibt sie nach dem Essen in den Dünndarm ab. Galle zerlegt Fett in winzige Tröpfchen, damit es besser verdaut werden kann.',
+  w:'Man kann ohne Gallenblase leben. Die Galle fließt dann direkt von der Leber in den Darm.'},
+ {id:'magen',n:'Magen',sys:['verdauung'],lv:1,a:[0.85,10.45,0.75],
+  f:'Im Magen wird die Nahrung gesammelt, durchgeknetet und mit Magensaft vermischt. Die Magensäure tötet Krankheitserreger ab, und Enzyme beginnen, Eiweiß zu zerlegen. Nach und nach gibt der Magen den Speisebrei an den Dünndarm weiter.',
+  w:'Eine Schleimschicht schützt die Magenwand, damit sich der Magen nicht selbst verdaut. Er fasst etwa 1,5 Liter.'},
+ {id:'milz',n:'Milz',sys:['abwehr','kreislauf'],lv:3,a:[1.3,10.75,-0.2],
+  f:'Die Milz liegt links oben im Bauch hinter dem Magen. Sie filtert das Blut, baut alte rote Blutkörperchen ab und hilft bei der Abwehr von Krankheitserregern.',
+  w:'Die Milz ist etwa so groß wie eine Faust. Man kann auch ohne Milz leben – andere Organe übernehmen dann ihre Aufgaben.'},
+ {id:'bauchspeicheldruese',n:'Bauchspeicheldrüse',sys:['verdauung','hormone'],lv:3,a:[0.55,10.05,0.0],
+  f:'Die Bauchspeicheldrüse liegt quer hinter dem Magen. Sie bildet Verdauungssäfte, die Eiweiß, Fett und Kohlenhydrate im Dünndarm zerlegen. Außerdem bildet sie das Hormon Insulin, das den Blutzuckerspiegel regelt.',
+  w:'Bildet die Bauchspeicheldrüse zu wenig oder gar kein Insulin, entsteht die Zuckerkrankheit Diabetes Typ 1.'},
+ {id:'duenndarm',n:'Dünndarm',sys:['verdauung'],lv:1,a:[0.05,9.2,0.8],
+  f:'Im Dünndarm wird die Nahrung fertig verdaut. Die Nährstoffe gelangen durch die Darmwand ins Blut. Damit das gut klappt, ist die Innenseite mit Millionen winziger Darmzotten bedeckt.',
+  w:'Der Dünndarm ist mehrere Meter lang und liegt in vielen Schlingen im Bauch.'},
+ {id:'dickdarm',n:'Dickdarm',sys:['verdauung'],lv:1,a:[1.15,9.5,0.55],
+  f:'Der Dickdarm umrahmt den Dünndarm wie ein Bilderrahmen. Er entzieht dem Speisebrei Wasser und Salze und dickt ihn dadurch ein. Hier leben viele nützliche Bakterien. Die unverdaulichen Reste werden im Mastdarm gesammelt und als Kot ausgeschieden.',
+  w:'Am Anfang des Dickdarms hängt der Blinddarm mit dem Wurmfortsatz. Entzündet sich der Wurmfortsatz, spricht man von einer „Blinddarmentzündung“.'},
+ {id:'nieren',n:'Nieren',sys:['ausscheidung','hormone'],lv:2,a:[-0.8,9.8,-0.6],
+  f:'Die zwei bohnenförmigen Nieren liegen hinten im Bauchraum links und rechts der Wirbelsäule. Sie filtern das Blut und entfernen Abfallstoffe und überschüssiges Wasser. Daraus entsteht Harn (Urin), der über die Harnleiter in die Harnblase fließt.',
+  w:'Die Nieren filtern jeden Tag rund 1500 Liter Blut. Auf ihnen sitzen die Nebennieren (gelb), die Hormone wie Adrenalin bilden.'},
+ {id:'harnblase',n:'Harnblase',sys:['ausscheidung'],lv:1,a:[0,8.15,0.75],
+  f:'Die Harnblase ist ein dehnbarer Muskelsack. Sie sammelt den Harn aus den Nieren. Ist sie gefüllt, spürst du Harndrang, und der Harn wird über die Harnröhre ausgeschieden.',
+  w:'Schon bei etwa 0,3 Liter Inhalt spüren Erwachsene Harndrang – die Blase kann sich aber noch weiter dehnen.'},
+ {id:'brustkorb',n:'Brustkorb',sys:['skelett'],sk:1,a:[1.45,12.7,0.75],
+  f:'Rippen, Brustbein und Brustwirbel bilden den Brustkorb. Er schützt Herz und Lunge wie ein Käfig und bewegt sich beim Atmen mit.',
+  w:'Der Mensch hat 12 Rippenpaare. Die unteren Rippen sind nicht direkt mit dem Brustbein verbunden.'},
+ {id:'wirbelsaeule',n:'Wirbelsäule',sys:['skelett'],sk:1,a:[0,10.5,-0.9],
+  f:'Die Wirbelsäule trägt Kopf und Oberkörper und macht dich beweglich. Sie besteht aus vielen Wirbeln, dazwischen liegen Bandscheiben als Stoßdämpfer. Innen schützt sie das Rückenmark.',
+  w:'Von der Seite gesehen ist die Wirbelsäule doppelt S-förmig geschwungen. So federt sie Stöße beim Gehen und Springen ab.'},
+ {id:'becken',n:'Becken',sys:['skelett'],sk:1,a:[1.2,8.3,0.2],
+  f:'Das Becken verbindet die Wirbelsäule mit den Beinen. Es trägt das Gewicht des Oberkörpers und schützt Organe im unteren Bauchraum, zum Beispiel die Harnblase.',
+  w:'Das Becken besteht aus mehreren Knochen, die fest miteinander verwachsen sind.'}
+];
+
+const KP_ART=n=>({Herz:'das Herz',Gehirn:'das Gehirn','Rückenmark':'das Rückenmark',Zwerchfell:'das Zwerchfell',Becken:'das Becken',Magen:'der Magen','Dünndarm':'der Dünndarm',Dickdarm:'der Dickdarm',Brustkorb:'der Brustkorb'})[n]||'die '+n;
+function kpLoadThree(){if(window.THREE)return Promise.resolve();
+  const src=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'];
+  return src.reduce((p,u)=>p.catch(()=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=()=>window.THREE?res():rej();s.onerror=rej;document.head.append(s)})),Promise.reject())}
+
+function kpBuild(){
+  const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z);
+  const mat=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.62,metalness:0},o));
+  const deform=(g,fn)=>{const p=g.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);fn(v);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g};
+  const ell=(c,pos,sc,o,fn,seg=32)=>{let g=new T.SphereGeometry(1,seg,Math.round(seg*.75));if(fn)deform(g,fn);const m=new T.Mesh(g,mat(c,o));m.position.set(...pos);m.scale.set(...sc);return m};
+  const varTube=(pts,N,R,rf,c,o)=>{const cu=new T.CatmullRomCurve3(pts.map(p=>V(...p)));const fr=cu.computeFrenetFrames(N,false);const pos=[],idx=[];
+    for(let i=0;i<=N;i++){const t=i/N,P=cu.getPointAt(t),n=fr.normals[i],b=fr.binormals[i],r=rf(t);
+      for(let j=0;j<=R;j++){const a=j/R*Math.PI*2,cs=Math.cos(a),sn=Math.sin(a);pos.push(P.x+r*(cs*n.x+sn*b.x),P.y+r*(cs*n.y+sn*b.y),P.z+r*(cs*n.z+sn*b.z))}}
+    for(let i=0;i<N;i++)for(let j=0;j<R;j++){const a=i*(R+1)+j,b=a+R+1;idx.push(a,b,a+1,b,b+1,a+1)}
+    [0,N].forEach((i,k)=>{const P=cu.getPointAt(i/N),c0=pos.length/3;pos.push(P.x,P.y,P.z);for(let j=0;j<R;j++){const a=i*(R+1)+j;k?idx.push(c0,a,a+1):idx.push(c0,a+1,a)}});
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return new T.Mesh(g,mat(c,o))};
+  const tube=(pts,r,c,o,N=64,R=12)=>varTube(pts,N,R,()=>r,c,o);
+  const O={};const grp=id=>{const g=new T.Group();g.name=id;O[id]=g;return g};
+
+  /* Gehirn */
+  let g=grp('gehirn');
+  g.add(ell('#e8a3ac',[0,15.98,-0.05],[.78,.6,.93],{},v=>{const k=1+.035*(Math.sin(9*v.x+1)+Math.sin(11*v.y+2)+Math.sin(10*v.z))+.02*Math.sin(23*v.x*v.z);v.multiplyScalar(k);if(Math.abs(v.x)<.07&&v.y>-.2)v.x*=.4;if(v.y<-.55)v.y=-.55+(v.y+.55)*.4},64));
+  g.add(ell('#d98a96',[0,15.38,-0.6],[.42,.25,.3],{},v=>{v.multiplyScalar(1+.03*Math.sin(30*v.y))},32));
+  g.add(tube([[0,15.6,-0.3],[0,15.2,-0.38],[0,14.95,-0.42]],.11,'#d98a96'));
+  /* Augen */
+  g=grp('augen');[-1,1].forEach(s=>{g.add(ell('#f7f4ee',[s*.34,15.55,.86],[.16,.16,.16],{roughness:.3}));g.add(ell('#3b6f9e',[s*.34,15.55,1.0],[.075,.075,.03],{roughness:.2}))});
+  /* Rückenmark */
+  const spineP=[[0,15.0,-0.43],[0,14.3,-0.28],[0,13.3,-0.62],[0,12,-0.82],[0,10.6,-0.78],[0,9.6,-0.7]];
+  g=grp('rueckenmark');g.add(tube(spineP,.07,'#f0cf63',{},80,10));
+  /* Schilddrüse */
+  g=grp('schilddruese');[-1,1].forEach(s=>g.add(ell('#b5525a',[s*.17,14.15,.38],[.1,.19,.09])));g.add(ell('#b5525a',[0,14.06,.43],[.12,.06,.06]));
+  /* Luftröhre mit Kehlkopf */
+  g=grp('luftroehre');const lw='#f0d6cc';
+  g.add(tube([[0,14.5,.28],[0,13.6,.3],[0,12.95,.28]],.13,lw));
+  g.add(tube([[0,13.0,.28],[-.25,12.8,.22],[-.5,12.5,.12],[-.62,12.2,.08]],.085,lw));
+  g.add(tube([[0,13.0,.28],[.25,12.82,.22],[.5,12.55,.12],[.62,12.25,.08]],.085,lw));
+  for(let y=13.05;y<14.3;y+=.16){const r=new T.Mesh(new T.TorusGeometry(.135,.022,6,20),mat('#e7c3b5'));r.position.set(0,y,.29);r.rotation.x=Math.PI/2;g.add(r)}
+  const kk=new T.Mesh(new T.CylinderGeometry(.18,.15,.4,16),mat('#e3bfb2'));kk.position.set(0,14.62,.28);g.add(kk);
+  /* Speiseröhre */
+  g=grp('speiseroehre');g.add(tube([[0,14.45,0],[0,13.4,.0],[.05,12.4,.0],[.2,11.6,.05],[.45,11.12,.13]],.095,'#d98c7a',{},60,12));
+  /* Lunge */
+  g=grp('lunge');
+  [[-1,-.86,12.42,[.72,1.22,.85]],[1,.92,12.38,[.62,1.18,.85]]].forEach(([s,x,y,sc])=>{const m=ell('#e8959b',[x,y,0],sc,{roughness:.85},v=>{
+      if(v.y<-.5)v.y=-.5+(v.y+.5)*.35;if(v.y>.25){const f=1-(v.y-.25)*.38;v.x*=f;v.z*=f}
+      if(v.x*-s>.5)v.x=-s*(.5+(v.x*-s-.5)*.3);
+      if(s>0&&v.x<-.15&&v.z>.05&&v.y<.15)v.x=-.15+(v.x+.15)*.25;
+      v.multiplyScalar(1+.012*Math.sin(14*v.y+5*v.x))},48);m.userData.breath=1;g.add(m)});
+  /* Herz mit großen Gefäßen */
+  g=grp('herz');const hz=ell('#c0392b',[.22,12.0,.42],[.52,.68,.48],{roughness:.5},v=>{if(v.y<0){const f=1+v.y*.55;v.x*=f;v.z*=f}if(v.y>.6){v.y=.6+(v.y-.6)*.5}v.x+=.06*Math.sin(3*v.y)},40);
+  hz.rotation.set(-.3,0,.6);hz.userData.beat=1;g.add(hz);
+  g.add(tube([[.12,12.45,.42],[.05,12.95,.38],[.15,13.15,.1],[.28,12.95,-.35],[.3,12.4,-.5],[.25,10.5,-.5],[.15,8.9,-.45]],.1,'#c62e2e',{},90,12));
+  g.add(tube([[-.22,12.35,.42],[-.3,12.9,.3],[-.32,13.4,.22]],.09,'#3a63b8'));
+  g.add(tube([[-.25,11.75,.25],[-.35,11.2,-.1],[-.42,10.3,-.42],[-.45,8.9,-.42]],.1,'#3a63b8',{},60,12));
+  g.add(tube([[.15,12.5,.55],[.3,12.75,.45],[.6,12.7,.25]],.075,'#3a63b8'));
+  /* Zwerchfell */
+  g=grp('zwerchfell');const zg=new T.SphereGeometry(1,48,18,0,Math.PI*2,0,1.42);const zm=new T.Mesh(zg,mat('#c46a5c',{side:T.DoubleSide,roughness:.7}));zm.position.set(0,10.98,.0);zm.scale.set(1.42,.58,.88);zm.userData.dia=1;g.add(zm);
+  /* Leber */
+  g=grp('leber');g.add(ell('#8e3b2e',[-.45,10.72,.18],[1.18,.5,.72],{roughness:.45},v=>{const f=1-.5*(v.x+1)/2;v.y*=f;if(v.y>0)v.y*=1.15;if(v.z<-.6)v.z=-.6+(v.z+.6)*.4;v.y+=.12*v.x*(v.x>0?1:0)},48));
+  /* Gallenblase */
+  g=grp('gallenblase');g.add(ell('#5e8f3a',[-.55,10.18,.72],[.12,.24,.12],{roughness:.35},v=>{if(v.y>0){v.x*=1-.4*v.y;v.z*=1-.4*v.y}}));
+  g.add(tube([[-.55,10.4,.68],[-.4,10.3,.5],[-.25,10.05,.3]],.025,'#5e8f3a'));
+  /* Magen */
+  g=grp('magen');g.add(varTube([[.45,11.08,.13],[.85,11.05,.22],[1.08,10.62,.35],[.92,10.08,.45],[.45,9.92,.45],[.08,10.1,.35],[-.08,10.18,.3]],90,20,t=>t<.08?.1+t*3.4:t<.5?.37+.06*Math.sin(t*6):Math.max(.14,.4-(t-.5)*.6),'#e3a08a',{roughness:.5}));
+  /* Milz */
+  g=grp('milz');g.add(ell('#7b2d4a',[1.22,10.75,-.38],[.2,.38,.28],{roughness:.45},v=>{if(v.x<0)v.x*=.5}));
+  /* Bauchspeicheldrüse */
+  g=grp('bauchspeicheldruese');g.add(varTube([[-.2,9.78,.12],[.1,9.92,.0],[.55,10.05,-.08],[1.0,10.32,-.18]],50,14,t=>.16-.08*t,'#e8c07a',{roughness:.8}));
+  /* Dünndarm */
+  const dd=[[-.08,10.18,.3],[-.32,10.05,.22],[-.4,9.78,.15],[-.12,9.68,.08],[.28,9.76,.18],[.55,9.72,.35]];
+  const rows=6;for(let r=0;r<rows;r++){const y=9.6-r*.17,dir=r%2?-1:1;for(let k=0;k<7;k++){const x=dir*(-.68+k*.227);dd.push([x,y+.05*Math.sin(k*2.1+r),.3+.22*Math.sin(k*1.7+r*1.3)+(k%2?.12:0)])}}
+  dd.push([-.6,8.72,.4],[-.82,8.82,.36]);
+  g=grp('duenndarm');g.add(tube(dd,.1,'#eba4a0',{roughness:.55},700,10));
+  /* Dickdarm */
+  g=grp('dickdarm');g.add(varTube([[-.95,8.62,.34],[-1.05,9.2,.35],[-1.05,9.9,.3],[-.8,10.08,.5],[-.3,9.95,.66],[.3,9.95,.66],[.82,10.2,.5],[1.1,10.15,.3],[1.12,9.5,.3],[1.05,8.9,.36],[.7,8.55,.48],[.28,8.5,.3],[.08,8.25,-.12],[0,7.85,-.32]],260,16,t=>(t>.88?.16:.2)+.028*Math.sin(t*150),'#c98a6b',{roughness:.6}));
+  g.add(tube([[-.95,8.66,.36],[-.88,8.46,.46],[-.74,8.4,.52]],.04,'#c98a6b',{},20,8));
+  /* Nieren */
+  g=grp('nieren');[[-1,-.74,9.78],[1,.76,9.95]].forEach(([s,x,y])=>{const m=ell('#8b3a3a',[x,y,-.58],[.24,.42,.17],{roughness:.4},v=>{if(v.x*-s>.35){const k=Math.max(0,Math.cos(v.y*1.6));v.x-=-s*.45*k*(v.x*-s-.35)/.65}},40);m.rotation.z=s*.18;g.add(m);
+    g.add(ell('#e8c24a',[x-s*.06,y+.42,-.58],[.14,.09,.1]));
+    g.add(tube([[x-s*.18,y-.08,-.52],[s*.42,9.2,-.42],[s*.28,8.55,.1],[s*.12,8.3,.38]],.035,'#e0c070',{},40,8))});
+  /* Harnblase */
+  g=grp('harnblase');g.add(ell('#e3c35a',[0,8.18,.42],[.32,.27,.27],{roughness:.35},v=>{if(v.y>0){v.x*=1-.25*v.y;v.z*=1-.25*v.y}}));
+  /* Skelett */
+  const bone='#efe6d2';
+  g=grp('wirbelsaeule');const sc=new T.CatmullRomCurve3([...spineP.slice(1),[0,8.9,-0.62]].map(p=>V(p[0],p[1],p[2])));
+  for(let i=0;i<=26;i++){const p=sc.getPointAt(i/26);const m=new T.Mesh(new T.CylinderGeometry(.2,.2,.16,14),mat(bone,{roughness:.8}));m.position.set(p.x,p.y,p.z+.12);g.add(m);
+    const sp=new T.Mesh(new T.BoxGeometry(.08,.1,.28),mat(bone,{roughness:.8}));sp.position.set(p.x,p.y-.02,p.z-.14);g.add(sp)}
+  g=grp('brustkorb');
+  for(let i=0;i<12;i++){const y=13.35-i*.19,Rx=1.25+.35*Math.sin(Math.min(1,i/5)*Math.PI/2)-(i>8?.08*(i-8):0),Rz=.92,amax=Math.PI*(i<7?1:1-.07*(i-6));
+    [-1,1].forEach(s=>{const pts=[];for(let k=0;k<=12;k++){const a=k/12*amax;const st=Math.max(.17,.35*Math.sin(a));pts.push([s*Math.max(.12,Rx*Math.sin(a)),y-.55*(a/Math.PI)-.08*Math.sin(a),-Rz*Math.cos(a)*(a<1?.95:1)+(a<.2?.1:0)])}
+      pts[0][0]=s*.2;g.add(tube(pts,.045,bone,{roughness:.8},40,6))})}
+  const st=new T.Mesh(new T.BoxGeometry(.2,1.35,.07),mat(bone,{roughness:.8}));st.position.set(0,12.35,.93);g.add(st);
+  [-1,1].forEach(s=>g.add(tube([[s*.15,13.5,.85],[s*.8,13.62,.7],[s*1.6,13.68,.2]],.06,bone,{roughness:.8})));
+  g=grp('becken');const bp=[new T.Vector2(.55,7.55),new T.Vector2(.85,7.75),new T.Vector2(1.2,8.2),new T.Vector2(1.5,8.75),new T.Vector2(1.55,8.95)].map(v=>new T.Vector2(v.x,v.y));
+  const bg=new T.LatheGeometry(bp,40,.55,Math.PI*2-1.1);const bm=new T.Mesh(bg,mat(bone,{side:T.DoubleSide,roughness:.8}));bm.scale.set(1,1,.72);g.add(bm);
+  g.add(tube([[-.55,7.6,.3],[-.25,7.45,.55],[.25,7.45,.55],[.55,7.6,.3]],.08,bone,{roughness:.8}));
+  return O}
+
+function kpSkin(){const T=THREE;const m=new T.MeshStandardMaterial({color:'#f1c9a5',roughness:.7,transparent:true,opacity:.22,depthWrite:false});const G=new T.Group();
+  const add=(geo,p=[0,0,0],s=[1,1,1],r=[0,0,0])=>{const x=new T.Mesh(geo,m);x.position.set(...p);x.scale.set(...s);x.rotation.set(...r);x.renderOrder=10;G.add(x)};
+  const prof=[[0,7.6],[1.2,7.7],[1.6,8.3],[1.78,9.0],[1.6,10.0],[1.5,11.0],[1.62,12.0],[1.85,13.0],[1.95,13.55],[1.6,13.95],[.55,14.15],[0,14.2]].map(([r,y])=>new T.Vector2(r,y));
+  add(new T.LatheGeometry(prof,48),[0,0,0],[1,1,.64]);
+  add(new T.CylinderGeometry(.56,.6,.9,24),[0,14.4,0],[1,1,.95]);
+  add(new T.SphereGeometry(1,40,30),[0,15.65,0],[.92,1.18,1.05]);
+  const limb=(a,b,r1,r2)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),L=A.distanceTo(B);const g=new T.CylinderGeometry(r2,r1,L,20);const x=new T.Mesh(g,m);x.renderOrder=10;x.position.copy(A).add(B).multiplyScalar(.5);x.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());G.add(x);
+    const j=new T.Mesh(new T.SphereGeometry(r2,16,12),m);j.renderOrder=10;j.position.copy(B);G.add(j)};
+  [-1,1].forEach(s=>{limb([s*1.95,13.45,0],[s*2.35,10.9,-.1],.42,.33);limb([s*2.35,10.9,-.1],[s*2.55,8.6,.15],.33,.26);add(new T.SphereGeometry(1,16,12),[s*2.6,8.15,.2],[.22,.38,.13]);
+    limb([s*.9,8.2,0],[s*.95,4.6,0],.68,.45);limb([s*.95,4.6,0],[s*.95,.75,-.05],.45,.28);add(new T.SphereGeometry(1,16,12),[s*.95,.32,.35],[.3,.28,.6])});
+  return {G,m}}
+
+function koerperPage(main){
+  document.title='3D-Körper · Biologie-Werkstatt';
+  const S={mode:'entdecken',sel:null,filter:null,iso:false,skel:false,labels:false,anim:true,skin:.22,
+    sk:{lv:2,names:true,ghosts:true,placed:new Set(),pick:null,err:0},qz:{on:false,round:0,ok:0,target:null,tries:0}};
+  const stage=h('div',{class:'kp-stage'}),labels=h('div',{class:'kp-labels'}),msg=h('div',{class:'kp-msg',role:'status'});
+  const loading=h('div',{class:'kp-load'},'3D-Modell wird geladen …');stage.append(loading,labels,msg);
+  const panel=h('aside',{class:'kp-panel'});
+  const modeBtns={};const modes=h('div',{class:'kp-modes',role:'tablist'},...[['entdecken','Entdecken'],['setzkasten','Körper-Setzkasten'],['quiz','Finde das Organ']].map(([k,n])=>modeBtns[k]=h('button',{role:'tab',class:'kp-mode',onclick:()=>setMode(k)},n)));
+  const viewBar=h('div',{class:'kp-views'},...[['Ganzer Körper','body'],['Kopf','kopf'],['Brust','brust'],['Bauch','bauch']].map(([n,k])=>h('button',{onclick:()=>view(k)},n)),
+    h('span',{class:'kp-sp'}),...[['Vorne',0],['Seite',Math.PI/2],['Hinten',Math.PI]].map(([n,a])=>h('button',{onclick:()=>{tgt.ry=a;tgt.rx=0}},n)),
+    h('button',{'aria-label':'Vergrößern',onclick:()=>tgt.d=Math.max(4,tgt.d*.8)},'+'),h('button',{'aria-label':'Verkleinern',onclick:()=>tgt.d=Math.min(34,tgt.d*1.25)},'−'));
+  put(main,h('header',{class:'t-head'},h('div',{class:'eyebrow'},'Simulation'),h('h1',{},'Der menschliche Körper in 3D'),
+      h('p',{class:'lp'},'Drehe den Körper mit dem Finger oder der Maus, zoome mit zwei Fingern oder dem Mausrad. Tippe ein Organ an, um zu erfahren, wie es heißt und was es tut. Im Körper-Setzkasten setzt du die Organe selbst an die richtige Stelle.')),
+    modes,h('div',{class:'kp-wrap'},h('div',{class:'kp-left'},viewBar,stage,h('p',{class:'kp-hint'},'Das Modell ist vereinfacht: Größe und Lage der Organe sind ungefähr dargestellt.')),panel));
+  let dead=false,raf=0,R=null;
+  const tgt={rx:0,ry:0,d:16,y:11.7},cur={rx:0,ry:0,d:16,y:11.7};
+  const VIEWS={body:[31,9.2],kopf:[6,15.4],brust:[8.5,12.4],bauch:[8.5,9.6]};
+  const view=k=>{const v=VIEWS[k];tgt.d=v[0];tgt.y=v[1]};
+  koerperPage.dbg={get R(){return R},S,tgt};
+  cleanup=()=>{dead=true;cancelAnimationFrame(raf);if(R){R.renderer.dispose();try{R.renderer.forceContextLoss()}catch(e){}}};
+
+  kpLoadThree().then(init).catch(()=>{loading.textContent='Das 3D-Modell konnte nicht geladen werden. Bitte prüfe die Internetverbindung und lade die Seite neu.'});
+
+  function init(){if(dead)return;const T=THREE;loading.remove();
+    const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));stage.prepend(renderer.domElement);
+    const scene=new T.Scene();const cam=new T.PerspectiveCamera(35,1,.1,200);
+    scene.add(new T.HemisphereLight(0xffffff,0x6a5a50,.75));const dl=new T.DirectionalLight(0xffffff,.85);dl.position.set(4,8,10);scene.add(dl);const dl2=new T.DirectionalLight(0xffffff,.35);dl2.position.set(-6,3,-8);scene.add(dl2);
+    const pivot=new T.Group(),model=new T.Group();pivot.add(model);scene.add(pivot);
+    const O=kpBuild(),skin=kpSkin();model.add(skin.G);
+    const ghostM=new T.MeshBasicMaterial({color:0x2d7a47,transparent:true,opacity:.13,depthWrite:false});
+    const ORG={},GH={};
+    KP_ORG.forEach(o=>{const g=O[o.id];g.userData.id=o.id;model.add(g);ORG[o.id]=g;
+      g.traverse(m=>{if(m.isMesh){m.userData.id=o.id;m.material=m.material.clone();m.userData.base=m.material.color.clone()}});
+      if(!o.sk){const gh=g.clone(true);gh.traverse(m=>{if(m.isMesh){m.material=ghostM;m.userData.id=o.id;m.userData.ghost=1}});gh.visible=false;model.add(gh);GH[o.id]=gh}});
+    R={renderer,scene,cam,pivot,model,ORG,GH,ghostM,skin};
+    const ray=new T.Raycaster(),ndc=new T.Vector2();
+    const hit=(cx,cy,set)=>{const r=renderer.domElement.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+      const objs=[];(set||Object.values(ORG)).forEach(g=>{if(g.visible)g.traverse(m=>{if(m.isMesh&&!(m.material.opacity<.3&&!m.userData.ghost))objs.push(m)})});return ray.intersectObjects(objs,false)};
+    R.hit=hit;
+    /* Steuerung: drehen, zoomen, antippen */
+    const el=renderer.domElement;el.style.touchAction='none';const ptr=new Map();let down=null,pinch=0;
+    el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1)down={x:e.clientX,y:e.clientY,rx:tgt.rx,ry:tgt.ry,moved:false};else{const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);down&&(down.moved=true)}});
+    el.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
+      if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){tgt.d=Math.min(34,Math.max(4,tgt.d*pinch/d))}pinch=d;return}
+      if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>6)down.moved=true;if(down.moved){tgt.ry=down.ry+dx*.01;tgt.rx=Math.max(-1.2,Math.min(1.2,down.rx+dy*.008))}});
+    const up=e=>{const was=ptr.has(e.pointerId);ptr.delete(e.pointerId);if(ptr.size<2)pinch=0;if(!was)return;if(down&&!down.moved&&ptr.size===0)tap(e.clientX,e.clientY);if(ptr.size===0)down=null};
+    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);down=null});
+    el.addEventListener('wheel',e=>{e.preventDefault();tgt.d=Math.min(34,Math.max(4,tgt.d*(e.deltaY>0?1.12:.89)))},{passive:false});
+    const size=()=>{const w=stage.clientWidth,hh=stage.clientHeight;renderer.setSize(w,hh,false);el.style.width=w+'px';el.style.height=hh+'px';cam.aspect=w/hh;cam.updateProjectionMatrix();if(!size.done){size.done=1;if(cam.aspect<.8){tgt.d=cur.d=23;tgt.y=cur.y=11.2}}};
+    const ro=new ResizeObserver(size);ro.observe(stage);size();
+    const t0=performance.now();const tmp=new T.Vector3();
+    const loop=()=>{if(dead||!stage.isConnected){ro.disconnect();if(!dead)cleanup();return}raf=requestAnimationFrame(loop);
+      for(const k of ['rx','ry','d','y'])cur[k]+=(tgt[k]-cur[k])*.15;
+      pivot.rotation.set(cur.rx,cur.ry,0);model.position.y=-cur.y;cam.position.set(0,0,cur.d);cam.lookAt(0,0,0);
+      const t=(performance.now()-t0)/1000,br=S.anim?Math.sin(t*Math.PI*2/4.5):0,hb=S.anim?Math.max(0,Math.sin(t*Math.PI*2*1.15))**6:0;
+      ORG.lunge.children.forEach(m=>{const b=m.userData.bs||(m.userData.bs=m.scale.clone());m.scale.set(b.x*(1+.035*br),b.y*(1+.045*br),b.z*(1+.04*br))});
+      ORG.herz.children[0].scale.copy(ORG.herz.children[0].userData.bs||(ORG.herz.children[0].userData.bs=ORG.herz.children[0].scale.clone())).multiplyScalar(1+.06*hb);
+      ORG.zwerchfell.children[0].position.y=10.98-.07*br;
+      for(let i=fly.length-1;i>=0;i--){const f=fly[i],k=Math.min(1,(performance.now()-f.t)/550),e=1-Math.pow(1-k,3);f.g.position.set(0,0,(1-e)*6);if(k>=1)fly.splice(i,1)}
+      renderer.render(scene,cam);drawLabels()};
+    const fly=[];R.fly=fly;
+    const lab={};const drawLabels=()=>{const on=S.labels&&S.mode!=='quiz';labels.hidden=!on;if(!on)return;const w=stage.clientWidth,hh=stage.clientHeight;
+      KP_ORG.forEach(o=>{let d=lab[o.id];const g=ORG[o.id];const vis=g.visible&&!isFaded(o.id)&&(S.mode!=='setzkasten'||S.sk.placed.has(o.id));
+        if(!d){d=lab[o.id]=h('span',{class:'kp-lab'},o.n);labels.append(d)}d.hidden=!vis;if(!vis)return;
+        tmp.set(o.a[0],o.a[1],o.a[2]);model.localToWorld(tmp);const facing=tmp.z>-.3;tmp.project(cam);
+        d.style.transform=`translate(${(tmp.x+1)/2*w}px,${(1-tmp.y)/2*hh}px) translate(-50%,-50%)`;d.classList.toggle('back',!facing);d.classList.toggle('sel',S.sel===o.id)})};
+    loop();applyLook();setMode(S.mode)}
+
+  /* Darstellung */
+  const isFaded=id=>{if(S.mode!=='entdecken')return false;if(S.iso&&S.sel)return id!==S.sel;if(S.filter){const o=KP_ORG.find(x=>x.id===id);return !o.sys.includes(S.filter)}return false};
+  function applyLook(){if(!R)return;
+    KP_ORG.forEach(o=>{const g=R.ORG[o.id];let vis=o.sk?S.skel:true;if(S.mode==='setzkasten'&&!o.sk)vis=S.sk.placed.has(o.id);if(S.mode==='setzkasten'&&o.sk)vis=S.skel;g.visible=vis;
+      const fade=isFaded(o.id),sel=S.sel===o.id;
+      g.traverse(m=>{if(!m.isMesh)return;const M=m.material;M.transparent=fade||m.userData.dia===1;M.opacity=fade?.07:(m.userData.dia===1?.5:1);M.depthWrite=!fade;
+        M.emissive.copy(sel?m.userData.base:new THREE.Color(0));M.emissiveIntensity=sel?.55:0});
+      if(R.GH[o.id])R.GH[o.id].visible=S.mode==='setzkasten'&&!S.sk.placed.has(o.id)&&o.lv<=S.sk.lv});
+    R.ghostM.opacity=S.sk.ghosts?.13:0;R.ghostM.visible=true;
+    R.skin.m.opacity=S.skin;R.skin.G.visible=S.skin>0.01}
+  const say=(t,cls)=>{msg.textContent=t;msg.className='kp-msg show '+(cls||'');clearTimeout(say.t);say.t=setTimeout(()=>msg.className='kp-msg',2600)};
+
+  function tap(x,y){if(!R)return;
+    if(S.mode==='setzkasten'){if(S.sk.pick)place(S.sk.pick,x,y);else{const hs=R.hit(x,y);if(hs.length)select(hs[0].object.userData.id,true)}return}
+    const hs=R.hit(x,y);const id=hs.length?hs[0].object.userData.id:null;
+    if(S.mode==='quiz')return quizAnswer(id);
+    select(id)}
+  function select(id,quiet){S.sel=id;if(!id)S.iso=false;applyLook();if(!quiet)drawPanel();else if(id){const o=KP_ORG.find(x=>x.id===id);say(o.n)}}
+  function setMode(k){S.mode=k;Object.entries(modeBtns).forEach(([m,b])=>{b.classList.toggle('on',m===k);b.setAttribute('aria-selected',m===k)});S.sel=null;S.iso=false;
+    if(k==='setzkasten')skStart(false);if(k==='quiz'){S.qz={on:false,round:0,ok:0,target:null,tries:0}}applyLook();drawPanel()}
+
+  /* Panels */
+  const tg=(label,key,fn)=>h('label',{class:'kp-ck'},h('input',{type:'checkbox',checked:!!S[key],onchange:e=>{S[key]=e.target.checked;fn&&fn();applyLook()}}),h('span',{},label));
+  const skinCtl=()=>h('label',{class:'kp-rg'},h('span',{},'Haut'),h('input',{type:'range',min:0,max:.6,step:.02,value:S.skin,oninput:e=>{S.skin=+e.target.value;applyLook()}}));
+  const sysBadges=o=>h('div',{class:'kp-badges'},...o.sys.map(s=>h('span',{class:'kp-badge',style:`--c:${KP_SYS[s][1]}`},KP_SYS[s][0])));
+  function drawPanel(){panel.innerHTML='';
+    if(S.mode==='entdecken'){const o=KP_ORG.find(x=>x.id===S.sel);
+      const info=o?h('div',{class:'kp-card kp-info'},h('h2',{},o.n),sysBadges(o),h('p',{},o.f),h('div',{class:'kp-fact'},h('b',{},'Wusstest du? '),o.w),
+        h('div',{class:'kp-row'},h('button',{class:'btn sm'+(S.iso?' pri':''),onclick:()=>{S.iso=!S.iso;applyLook();drawPanel()}},S.iso?'Alle Organe zeigen':'Nur dieses Organ zeigen'),
+          h('button',{class:'btn sm',onclick:()=>{tgt.y=o.a[1];tgt.d=Math.min(tgt.d,o.a[1]>14?6:8)}},'Heranzoomen'))):
+        h('div',{class:'kp-card kp-info empty'},h('h2',{},'Tippe ein Organ an'),h('p',{},'Dann siehst du hier, wie es heißt, zu welchem Organsystem es gehört und welche Aufgabe es hat.'));
+      const chips=h('div',{class:'kp-chips'},h('button',{class:'kp-chip'+(S.filter?'':' on'),onclick:()=>{S.filter=null;applyLook();drawPanel()}},'Alle'),
+        ...Object.entries(KP_SYS).filter(([k])=>k!=='skelett').map(([k,[n,c]])=>h('button',{class:'kp-chip'+(S.filter===k?' on':''),style:`--c:${c}`,onclick:()=>{S.filter=S.filter===k?null:k;S.iso=false;applyLook();drawPanel()}},n)));
+      const list=h('div',{class:'kp-list'},...KP_ORG.filter(x=>!x.sk||S.skel).map(x=>h('button',{class:S.sel===x.id?'on':'',onclick:()=>{select(x.id);if(x.sk&&!S.skel){S.skel=true;applyLook()}}},x.n)));
+      panel.append(info,h('div',{class:'kp-card'},h('h3',{},'Organsysteme'),chips),
+        h('div',{class:'kp-card'},h('h3',{},'Ansicht'),skinCtl(),tg('Skelett zeigen','skel',drawPanel),tg('Beschriftungen','labels'),tg('Atmung und Herzschlag','anim')),
+        h('div',{class:'kp-card'},h('h3',{},'Alle Organe'),list))}
+    else if(S.mode==='setzkasten')drawSk();
+    else drawQuiz()}
+
+  /* Körper-Setzkasten */
+  let thumbs=null;
+  function makeThumbs(){if(thumbs||!R)return thumbs;const T=THREE;thumbs={};
+    const rr=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});rr.setSize(150,150);rr.setPixelRatio(1);
+    const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x6a5a50,.8));const d=new T.DirectionalLight(0xffffff,.8);d.position.set(3,5,8);sc.add(d);const cm=new T.PerspectiveCamera(30,1,.1,100);
+    KP_ORG.filter(o=>!o.sk).forEach(o=>{const g=R.ORG[o.id].clone(true);g.visible=true;g.position.set(0,0,0);g.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.opacity=1;m.material.transparent=false;m.material.emissiveIntensity=0}});sc.add(g);
+      const b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3()),s=b.getSize(new T.Vector3());const r=Math.max(s.x,s.y,s.z*.7)*.5;
+      cm.position.set(c.x+r*.4,c.y+r*.25,c.z+r*3.9);cm.lookAt(c);rr.render(sc,cm);thumbs[o.id]=rr.domElement.toDataURL('image/png');sc.remove(g)});
+    rr.dispose();try{rr.forceContextLoss()}catch(e){}return thumbs}
+  const skList=()=>KP_ORG.filter(o=>!o.sk&&o.lv<=S.sk.lv);
+  function skStart(redraw=true){S.sk.placed=new Set();S.sk.pick=null;S.sk.err=0;S.sk.order=shuffle(skList().map(o=>o.id));applyLook();if(redraw)drawPanel()}
+  function place(id,x,y){const hs=R.hit(x,y,Object.values(R.GH));const ok=hs.some(hh=>hh.object.userData.id===id);
+    if(!hs.length){say('Setze das Organ in den Körper.');return false}
+    if(!ok){S.sk.err++;say('Hier passt es nicht – probier es noch einmal!','bad');drawSk();return false}
+    S.sk.placed.add(id);S.sk.pick=null;R.fly.push({g:R.ORG[id],t:performance.now()});R.ORG[id].position.set(0,0,6);applyLook();
+    const o=KP_ORG.find(x=>x.id===id);const n=skList().length,k=[...S.sk.placed].filter(x=>skList().some(o=>o.id===x)).length;
+    say(k===n?'Geschafft! Alle Organe sind an ihrem Platz.':'Richtig: '+o.n+'!','ok');drawSk();return true}
+  function drawSk(){if(S.mode!=='setzkasten')return;panel.innerHTML='';makeThumbs();
+    const L=skList(),n=L.length,k=L.filter(o=>S.sk.placed.has(o.id)).length;
+    const head=h('div',{class:'kp-card'},h('h2',{},'Körper-Setzkasten'),
+      h('p',{},k===n?`Super! Du hast alle ${n} Organe richtig eingesetzt`+(S.sk.err?` – mit ${S.sk.err} Fehlversuch${S.sk.err>1?'en':''}.`:' – ohne einen einzigen Fehlversuch!'):'Ziehe ein Organ aus der Kiste in den Körper. Oder tippe zuerst das Organ an und dann die Stelle im Körper. Du kannst den Körper dabei drehen.'),
+      h('div',{class:'kp-prog'},h('div',{style:`width:${n?k/n*100:0}%`})),
+      h('p',{class:'kp-stat'},`${k} von ${n} eingesetzt · ${S.sk.err} Fehlversuch${S.sk.err===1?'':'e'}`));
+    const tray=h('div',{class:'kp-tray'});
+    (S.sk.order||[]).map(id=>KP_ORG.find(o=>o.id===id)).filter(o=>o&&o.lv<=S.sk.lv&&!S.sk.placed.has(o.id)).forEach(o=>{
+      const c=h('button',{class:'kp-piece'+(S.sk.pick===o.id?' on':''),'aria-label':S.sk.names?o.n:'Organ'},thumbs&&thumbs[o.id]?h('img',{src:thumbs[o.id],alt:'',draggable:'false'}):null,S.sk.names?h('span',{},o.n):null);
+      dragPiece(c,o.id);tray.append(c)});
+    if(k===n)tray.append(h('p',{class:'kp-done'},'Die Kiste ist leer.'));
+    const lvSel=h('select',{onchange:e=>{S.sk.lv=+e.target.value;skStart()}},...[[1,'Leicht – 8 Organe'],[2,'Mittel – 13 Organe'],[3,'Alle 18 Organe']].map(([v,t])=>h('option',{value:v,selected:S.sk.lv===v},t)));
+    const opts=h('div',{class:'kp-card'},h('h3',{},'Einstellungen'),h('label',{class:'kp-f'},h('span',{},'Schwierigkeit'),lvSel),
+      h('label',{class:'kp-ck'},h('input',{type:'checkbox',checked:S.sk.names,onchange:e=>{S.sk.names=e.target.checked;drawSk()}}),h('span',{},'Namen in der Kiste zeigen')),
+      h('label',{class:'kp-ck'},h('input',{type:'checkbox',checked:S.sk.ghosts,onchange:e=>{S.sk.ghosts=e.target.checked;applyLook()}}),h('span',{},'Umrisse im Körper zeigen')),
+      tg('Skelett zeigen','skel'),skinCtl(),tg('Beschriftungen','labels'),
+      h('div',{class:'kp-row'},h('button',{class:'btn sm',onclick:()=>skStart()},'Neu starten'),h('button',{class:'btn sm',onclick:()=>{L.forEach(o=>S.sk.placed.add(o.id));S.sk.pick=null;applyLook();drawSk()}},'Alle einsetzen')));
+    panel.append(head,h('div',{class:'kp-card'},h('h3',{},'Organ-Kiste'),tray),opts)}
+  function dragPiece(c,id){let st=null,ghost=null;
+    c.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,drag:false};c.setPointerCapture(e.pointerId)});
+    c.addEventListener('pointermove',e=>{if(!st)return;if(!st.drag&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>8){st.drag=true;ghost=c.cloneNode(true);ghost.classList.add('kp-drag');document.body.append(ghost)}
+      if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}});
+    const end=e=>{if(!st)return;const was=st.drag;st=null;if(ghost){ghost.remove();ghost=null}
+      if(!was){S.sk.pick=S.sk.pick===id?null:id;if(S.sk.pick)say('Tippe jetzt auf die richtige Stelle im Körper.');drawSk();return}
+      const r=stage.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)place(id,e.clientX,e.clientY)};
+    c.addEventListener('pointerup',end);c.addEventListener('pointercancel',()=>{st=null;if(ghost){ghost.remove();ghost=null}})}
+
+  /* Quiz: Finde das Organ */
+  const QN=10;
+  function quizNext(){const q=S.qz;if(q.round>=QN){q.on=false;q.target=null;drawQuiz();return}const pool=KP_ORG.filter(o=>(!o.sk||S.skel)&&o.id!==q.target);q.target=pool[Math.floor(Math.random()*pool.length)].id;q.round++;q.tries=0;S.sel=null;applyLook();drawQuiz()}
+  function quizAnswer(id){const q=S.qz;if(!q.on||!q.target||!id)return;const o=KP_ORG.find(x=>x.id===id),t=KP_ORG.find(x=>x.id===q.target);
+    if(id===q.target){if(!q.tries)q.ok++;S.sel=id;applyLook();say('Richtig! Das ist '+KP_ART(t.n)+'.','ok');q.target=null;drawQuiz();setTimeout(()=>{if(!dead&&S.mode==='quiz'&&q.on)quizNext()},1500)}
+    else{q.tries++;say('Das war: '+o.n+'. Versuch es noch einmal – du kannst den Körper auch drehen!','bad');if(q.tries>=2){S.sel=q.target;applyLook();say('Hier ist '+KP_ART(t.n)+' – tippe darauf.','bad')}}}
+  function drawQuiz(){if(S.mode!=='quiz')return;panel.innerHTML='';const q=S.qz;const t=KP_ORG.find(x=>x.id===q.target);
+    let body;if(!q.on&&q.round===0)body=[h('p',{},`Du bekommst ${QN} Organe genannt. Tippe jedes im Körper an. Beim zweiten Fehlversuch wird das gesuchte Organ markiert.`),h('button',{class:'btn pri',onclick:()=>{q.on=true;q.round=0;q.ok=0;quizNext()}},'Quiz starten')];
+    else if(!q.on)body=[h('p',{class:'kp-big'},`${q.ok} von ${QN}`),h('p',{},q.ok>=9?'Ausgezeichnet – du kennst dich im Körper super aus!':q.ok>=6?'Gut gemacht! Schau dir die übrigen Organe im Modus „Entdecken“ noch einmal an.':'Übung macht den Meister – erkunde die Organe noch einmal und probiere es wieder.'),h('button',{class:'btn pri',onclick:()=>{q.on=true;q.round=0;q.ok=0;quizNext()}},'Noch einmal')];
+    else body=[h('p',{class:'kp-stat'},`Frage ${q.round} von ${QN} · ${q.ok} richtig`),h('p',{class:'kp-ask'},t?h('span',{},'Tippe auf: ',h('b',{},t.n)):h('span',{},'Richtig!'))];
+    panel.append(h('div',{class:'kp-card'},h('h2',{},'Finde das Organ'),...body),h('div',{class:'kp-card'},h('h3',{},'Ansicht'),skinCtl(),tg('Skelett mitraten','skel')))}
+}
+
 const TABS=[['blatt','Arbeitsblatt','sheet'],['sim','Simulation','sim'],['quiz','Quiz','quiz'],['spiel','Spiele','game'],['plan','Stundenbild','edit'],['planarbeit','Planarbeit','check'],['checkup','Check-up','check']];
 const LOGO='<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 33 C6 18 16 6 34 5 C34 22 24 33 8 33 Z" style="fill:var(--leaf)"/><path d="M8 33 C14 24 20 17 28 11" style="fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linecap:round"/><circle cx="30" cy="30" r="5" style="fill:var(--pollen)"/></svg>';
 const TOOLS=[
  ['Rätsel',[['kreuz','Kreuzworträtsel','puzzle'],['suche','Wortsuchrätsel','puzzle']]],
  ['Klassenspiele',[['live','Live-Quiz','live'],['ms','Millionenshow','trophy'],['wer','Wer bin ich?','quiz'],['escape','Escape-Room','puzzle']]],
- ['Material',[['checkup','Check-up-Generator','check'],['bilder','Bilderbibliothek','img'],['links','Linksammlung','sheet']]]];
+ ['Material',[['koerper','3D-Körper & Setzkasten','sim'],['checkup','Check-up-Generator','check'],['bilder','Bilderbibliothek','img'],['links','Linksammlung','sheet']]]];
 let cleanup=null;
 
 function buildSide(){
@@ -5043,6 +5434,7 @@ function route(){
   if(tool==='bilder')return libraryPage(main);
   if(tool==='links')return linksPage(main);
   if(tool==='checkup')return checkupPage(main,null);
+  if(tool==='koerper')return koerperPage(main);
   if(tool==='wer')return werBinIchPage(main,parts[1]);
   if(tool==='escape')return escapePage(main,parts[1]);
   let tab='blatt',id=raw;
